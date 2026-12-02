@@ -1,17 +1,50 @@
 {
  "v": 1,
- "builtAt": "2026-12-01T07:33:36.076Z",
- "asOf": 20261201,
+ "builtAt": "2026-12-02T14:13:47.092Z",
+ "asOf": 20261202,
  "items": [
   {
    "kind": "loan",
-   "date": "2026-11-25",
-   "title": "[카드뉴스] 아기 낳고 2년 안이면 집 대출 금리가 최저 연 1%대, 신생아 특례 대출이에요",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80eF91WWJ3bFJTRVU4Vnl6ZklLUm5QOEhXYUpmUXBiUUs0aDRSa2xXRVFVTm83T1c2WUpBeG95SzhPZllEVWRrZlhnMmY1QmpJMXhjUlhncmtiYUVuakV2RHhqMEgyVENLTDZZaw?oc=5",
-   "src": "베이비뉴스",
+   "date": "2026-12-02",
+   "title": "주택금융공사, 12월 보금자리론 금리 동결",
+   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1YMGh4dGNhaFRYX0xLZmlvR0doX2xpOG5ETXlUWnR6Z01OOUpKVlFuejFlWlk1TmtlZWtwc1JvZ2hYWFFENFVQZ2JWRWVtRnVYV1B1blhzMDlyTURNRVdnZ0sxVTRLNXZhc2JMX1F2c2ZYU21L?oc=5",
+   "src": "글로벌뉴스통신GNA",
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-01",
+   "firstSeen": "2026-12-02",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-02",
+   "title": "보금자리론 12월 금리 동결…10년 만기 연 5.00%",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9GbGJtbExPd25wTVZxNnBEcGtsY0YyRjZKRks2MTFLWHV2a1NkcElUbkEtVVdPejZXMmRjMnY5UzNERG9uTXBLTVNsaDFYREpPeWgw?oc=5",
+   "src": "شبكة تواصل الإخبارية",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-02",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-02",
+   "title": "주택금융공사, 12월 보금자리론 금리 동결…연 5.0~5.3%",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBVTEJsRzFjaTc4SXlJSUwwZDgwcm05cjliSjIybkp5a3liQzlxYkZFY3pFZVhxYW9TQUFYeWJtcEU4VVg3cms5U0ZkbzhBUDlycEZiYUpBU3NUQ3Z5MENWMG1WV2x4dXk2d0JR?oc=5",
+   "src": "CNB뉴스",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-02",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-02",
+   "title": "HF 보금자리론 12월 금리 동결… 우대 적용 땐 최저 연 4.00%",
+   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE12UktNQWVVOXZ2dGVFamlPNmNyTUtWVlpEeWN4NUhVcnlxNllSc0EwSmVISi0wQVlHMFlKQmM3UEJCN3FCQ2xxY2gzR0YzWlNJcjI2QV9rbjk0VGRkMVZVag?oc=5",
+   "src": "아시아경제",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-02",
    "isNew": true
   }
  ]

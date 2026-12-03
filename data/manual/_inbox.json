@@ -1,8 +1,30 @@
 {
  "v": 1,
- "builtAt": "2026-12-02T14:13:47.092Z",
- "asOf": 20261202,
+ "builtAt": "2026-12-03T18:37:34.709Z",
+ "asOf": 20261204,
  "items": [
+  {
+   "kind": "loan",
+   "date": "2026-12-03",
+   "title": "[아유경제_부동산] 올해 12월 보금자리론 금리 동결… 연 5~5.3%",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5EZXhCM2tzVzRDUktWR3JiLTNCQVZXc1VYTW1fVmZDbnIzdUZWYmNfQ3d2NTVfTElxU2J6Z09fUURjTWJ6OWFxNko5YUJDbm9ST2FaMVV0VXJ2ZGlrOGZqU0hOcXNHUUJtRTJV?oc=5",
+   "src": "아유경제",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-04",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-03",
+   "title": "주금공 12월 보금자리론 금리 동결…연 5%대 유지",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1oRl84Y09TMXE5NlRNUFdZUC1sSWs4TjFoY1pHSDQzVlNxZ0N6WlhsRU1aYTRZUk5DcWVjWTlMUl82NVo4N05SRkxfemE3aGtST2pXNy1FWWI1QjhsczdNb21TN280cnJZX0hJNXFyQdIBb0FVX3lxTE1oRl84Y09TMXE5NlRNUFdZUC1sSWs4TjFoY1pHSDQzVlNxZ0N6WlhsRU1aYTRZUk5DcWVjWTlMUl82NVo4N05SRkxfemE3aGtST2pXNy1FWWI1QjhsczdNb21TN280cnJZX0hJNXFyQQ?oc=5",
+   "src": "한국아이닷컴",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-04",
+   "isNew": true
+  },
   {
    "kind": "loan",
    "date": "2026-12-02",
@@ -12,18 +34,7 @@
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
    "firstSeen": "2026-12-02",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-02",
-   "title": "보금자리론 12월 금리 동결…10년 만기 연 5.00%",
-   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9GbGJtbExPd25wTVZxNnBEcGtsY0YyRjZKRks2MTFLWHV2a1NkcElUbkEtVVdPejZXMmRjMnY5UzNERG9uTXBLTVNsaDFYREpPeWgw?oc=5",
-   "src": "شبكة تواصل الإخبارية",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-02",
-   "isNew": true
+   "isNew": false
   },
   {
    "kind": "loan",
@@ -34,18 +45,7 @@
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
    "firstSeen": "2026-12-02",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-02",
-   "title": "HF 보금자리론 12월 금리 동결… 우대 적용 땐 최저 연 4.00%",
-   "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE12UktNQWVVOXZ2dGVFamlPNmNyTUtWVlpEeWN4NUhVcnlxNllSc0EwSmVISi0wQVlHMFlKQmM3UEJCN3FCQ2xxY2gzR0YzWlNJcjI2QV9rbjk0VGRkMVZVag?oc=5",
-   "src": "아시아경제",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-02",
-   "isNew": true
+   "isNew": false
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
- "builtAt": "2026-12-04T23:40:58.954Z",
- "asOf": 20261205,
+ "builtAt": "2026-12-05T22:59:47.540Z",
+ "asOf": 20261206,
  "items": [
   {
    "kind": "loan",
@@ -12,13 +12,13 @@
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
    "firstSeen": "2026-12-05",
-   "isNew": true
+   "isNew": false
   },
   {
    "kind": "loan",
    "date": "2026-12-03",
    "title": "[아유경제_부동산] 올해 12월 보금자리론 금리 동결… 연 5~5.3%",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1QSWp2dU95YUZRMEpQeFlORDRidHJpVDN1dzJqaXZsRXZWSDdWTnNBT2dBUVdYdjQ3WXdDT2pfRXRxME5RVkY4LVZlcFdRYnhHUncyS042Ykl3WjZ1akJXYnRxUXdVcFoyV3c?oc=5",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5EZXhCM2tzVzRDUktWR3JiLTNCQVZXc1VYTW1fVmZDbnIzdUZWYmNfQ3d2NTVfTElxU2J6Z09fUURjTWJ6OWFxNko5YUJDbm9ST2FaMVV0VXJ2ZGlrOGZqU0hOcXNHUUJtRTJV?oc=5",
    "src": "아유경제",
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
@@ -34,17 +34,6 @@
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
    "firstSeen": "2026-12-04",
-   "isNew": false
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-02",
-   "title": "주택금융공사, 12월 보금자리론 금리 동결",
-   "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1YMGh4dGNhaFRYX0xLZmlvR0doX2xpOG5ETXlUWnR6Z01OOUpKVlFuejFlWlk1TmtlZWtwc1JvZ2hYWFFENFVQZ2JWRWVtRnVYV1B1blhzMDlyTURNRVdnZ0sxVTRLNXZhc2JMX1F2c2ZYU21L?oc=5",
-   "src": "글로벌뉴스통신GNA",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-02",
    "isNew": false
   }
  ]

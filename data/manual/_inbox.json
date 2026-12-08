@@ -1,50 +1,19 @@
 {
  "v": 1,
- "builtAt": "2026-12-06T23:05:00.419Z",
- "asOf": 20261207,
+ "builtAt": "2026-12-08T05:36:38.465Z",
+ "asOf": 20261208,
  "items": [
   {
-   "kind": "loan",
-   "date": "2026-12-04",
-   "title": "한국주택금융공사, 보금자리론 6월 금리 동결",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0xYlV1dkdqNGttblFJbS1uRmJCcmRKa2dvZmZpa0FTMm8xYjhjeUt3UDdhVGVMN3Q0aFp6NzM4Q0NpbkFBNy1ZbjdNQ01GdFVPNEVodWV1M05QcWFPSGJNbDhGV2hEb3Nq?oc=5",
-   "src": "KBS 뉴스",
+   "kind": "transit",
+   "line": "GTX-C 덕정~수원",
+   "what": "일정 변경",
+   "date": "2026-12-08",
+   "title": "\"GTX-C 국가계획 새로 태우면 5~10년 지연… 본선 동시 개통이 최우선\"… 장기수 천안시장, 철도 현안·국비 성과 정면 돌파",
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE50aEU0dXMwZlNOM3hLd0JWRXY0NndETVcxQTVnbElvSlN4MVZFRG14MUhScXRaWkpUYjRhSDdiY3JiOVFhUmJ3NlJCemVwdVppdm9VYVU1VkZzR1ItWkt1R0tRNjc?oc=5",
+   "src": "충청탑뉴스",
    "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-05",
-   "isNew": false
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-03",
-   "title": "[아유경제_부동산] 올해 12월 보금자리론 금리 동결… 연 5~5.3%",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1QSWp2dU95YUZRMEpQeFlORDRidHJpVDN1dzJqaXZsRXZWSDdWTnNBT2dBUVdYdjQ3WXdDT2pfRXRxME5RVkY4LVZlcFdRYnhHUncyS042Ykl3WjZ1akJXYnRxUXdVcFoyV3c?oc=5",
-   "src": "areyou.co.kr",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-04",
-   "isNew": false
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-02",
-   "title": "주금공 12월 보금자리론 금리 동결…연 5%대 유지",
-   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9RendSQ3FkWTFxaFVQZXJ2WDBMRmZSMTR5WmhvRW52eTVYallNUW1vZTFPMkl3endsdzNJM1JmMkhHaWdFSnZySUxXRmJub29RaXV5STZfeG9wcThidTgyX1J4b3VmZldfY2dISmNUbTPSAXRBVV95cUxOVHNpTkxUcjE0YUNEWlREUXhZOUNyV2g1UjJPNnp4ZTZPMzU1ejJuaHdPX2tUazh4TkpXSDZObW9kVG5NZGYwckV0U0JBQkdCR1Y4Uk5JQnZZai1rWWR6dzJnY3RKdGZYVHU3NnRiZzlGeHQ5eg?oc=5",
-   "src": "주간한국",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-04",
-   "isNew": false
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-02",
-   "title": "주택금융공사, 12월 보금자리론 금리 동결…연 5.0~5.3%",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBVTEJsRzFjaTc4SXlJSUwwZDgwcm05cjliSjIybkp5a3liQzlxYkZFY3pFZVhxYW9TQUFYeWJtcEU4VVg3cms5U0ZkbzhBUDlycEZiYUpBU3NUQ3Z5MENWMG1WV2x4dXk2d0JR?oc=5",
-   "src": "CNB뉴스",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-07",
+   "todo": "data/manual/transit.json 에서 'GTX-C 덕정~수원' 의 status·open·note 를 확인해 주세요",
+   "firstSeen": "2026-12-08",
    "isNew": true
   }
  ]

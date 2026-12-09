@@ -1,19 +1,28 @@
 {
  "v": 1,
- "builtAt": "2026-12-08T05:36:38.465Z",
- "asOf": 20261208,
+ "builtAt": "2026-12-09T02:20:02.337Z",
+ "asOf": 20261209,
  "items": [
   {
-   "kind": "transit",
-   "line": "GTX-C 덕정~수원",
-   "what": "일정 변경",
-   "date": "2026-12-08",
-   "title": "\"GTX-C 국가계획 새로 태우면 5~10년 지연… 본선 동시 개통이 최우선\"… 장기수 천안시장, 철도 현안·국비 성과 정면 돌파",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE50aEU0dXMwZlNOM3hLd0JWRXY0NndETVcxQTVnbElvSlN4MVZFRG14MUhScXRaWkpUYjRhSDdiY3JiOVFhUmJ3NlJCemVwdVppdm9VYVU1VkZzR1ItWkt1R0tRNjc?oc=5",
-   "src": "충청탑뉴스",
+   "kind": "loan",
+   "date": "2026-12-09",
+   "title": "그 귀한 고정금리인데 인기 최악…보금자리론 외면받는 진짜 이유",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5JY3FVOTNLQlZZSTZuckEzZXl4MmVDSk52emJmdzI3bmFsUWppLXlDTGhjNnVxYkhrUl96WnBJNmhiQXZsZWFFbGFnZ0JiRzUyalZZUA?oc=5",
+   "src": "매일경제",
    "official": false,
-   "todo": "data/manual/transit.json 에서 'GTX-C 덕정~수원' 의 status·open·note 를 확인해 주세요",
-   "firstSeen": "2026-12-08",
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-09",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-08",
+   "title": "금리 매력 '뚝'…5% 보금자리론, 실수요자도 '외면'",
+   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPMldJczhOekQ4bld0NGJyc1pKZWZCbGt4LUhTYWNRdE1Md0Y0Y2NQalQ3SjVnSUg2NnNwZ19SUkZvcjNzZ3VHUmFnZDdIcHBLcTVBWlRlVXY0akQxODdWRmRGcDJkRmdZWWg5MlR6bmNreUdBMjdTS29IVS1YLUZ4TFFVa2txRURhNGRtTWw5bG1sbzh4VFhoWXBEcnBKSUR6cEgzN0ZfSmpWQ2xFS0diWmY0bEVDUHBxQW95RjFaNXZNbXV0Tmo5MTYyV0gzZFMyaHVlWEE2WmFtbEdHU1o4ZnhPZDhrQVVxUDlOWTNWVHM1cGk3NHNkSlc3aEdPN3FiRmNQMUROaEZZRV9DM3F1QzVHTkgtWjM2?oc=5",
+   "src": "데일리안",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-09",
    "isNew": true
   }
  ]

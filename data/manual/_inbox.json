@@ -1,6 +1,18 @@
 {
  "v": 1,
- "builtAt": "2026-12-10T06:34:28.376Z",
- "asOf": 20261210,
- "items": []
+ "builtAt": "2026-12-11T08:25:48.228Z",
+ "asOf": 20261211,
+ "items": [
+  {
+   "kind": "loan",
+   "date": "2026-12-11",
+   "title": "\"정책모기지 금리, 일반 주담대보다 높다\"…보금자리론 판매 급감",
+   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBNejZzWEoxWktfM004NFQ1TU8xcXJ2ZDd2TFIwcEtwa3RaSVRVdTdCVElQXzBSVlNEbEI2czdKRnB1bUVnaFNuc3NyaHRfSTBZeHNVLdIBWEFVX3lxTE8yY0NKS0xla0ZaMjVvQjlkMXh2VTluRWJZUXVPaFg0M3lNUFROQWREdURVVkFTdnQ4NTU4LU5HZWRCblFXZ0RwcVUxaU9JYS1nbVlDTDktQjA?oc=5",
+   "src": "미디어펜",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-11",
+   "isNew": true
+  }
+ ]
 }

@@ -1,6 +1,18 @@
 {
  "v": 1,
- "builtAt": "2026-12-13T06:46:49.501Z",
- "asOf": 20261213,
- "items": []
+ "builtAt": "2026-12-14T06:53:44.387Z",
+ "asOf": 20261214,
+ "items": [
+  {
+   "kind": "policy",
+   "date": "2026-12-14",
+   "title": "정부, 연내 전월세 시장 안정화 추가 대책 발표",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1oNEdHNDc3U2EzVlJyNnNnc0FJYW9CR1ktNTYyMklQZC0tN3VuSWFZa2RoS3EtZFBMNl9zdEtHdldRaHRKT214Ykd1RzVnOXVMeVJKVDlpNy03QUtKdzRaZV9XalhLQUFfT3c?oc=5",
+   "src": "nbn 시사경제",
+   "official": false,
+   "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
+   "firstSeen": "2026-12-14",
+   "isNew": true
+  }
+ ]
 }

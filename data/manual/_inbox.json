@@ -1,8 +1,19 @@
 {
  "v": 1,
- "builtAt": "2026-12-14T06:53:44.387Z",
- "asOf": 20261214,
+ "builtAt": "2026-12-15T13:08:11.976Z",
+ "asOf": 20261215,
  "items": [
+  {
+   "kind": "policy",
+   "date": "2026-12-14",
+   "title": "전월세 안정화 대책 연내 발표…공급 확대·청년 월세 지원 유력",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GSWZ0UDZiU0ZzYTlTSXMyOWw3aDdmVGVxbWxJYjE2NmxuMmVqOWloUFAzNXdRT1NFZURYcTRXaklFZW5uaGFpdWhHZndKN3VnS0gzb2Q4WWI3UThj?oc=5",
+   "src": "뉴스핌",
+   "official": false,
+   "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
+   "firstSeen": "2026-12-15",
+   "isNew": true
+  },
   {
    "kind": "policy",
    "date": "2026-12-14",
@@ -12,7 +23,7 @@
    "official": false,
    "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
    "firstSeen": "2026-12-14",
-   "isNew": true
+   "isNew": false
   }
  ]
 }

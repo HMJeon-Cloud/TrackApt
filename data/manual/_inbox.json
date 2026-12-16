@@ -1,8 +1,19 @@
 {
  "v": 1,
- "builtAt": "2026-12-16T07:55:57.497Z",
- "asOf": 20261216,
+ "builtAt": "2026-12-16T23:22:59.304Z",
+ "asOf": 20261217,
  "items": [
+  {
+   "kind": "loan",
+   "date": "2026-12-16",
+   "title": "디딤돌대출·버팀목대출 자격과 금리 총정리",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1hZFQtRHFJSEFkVTVqdm53eUpSemlyVXpXWWZvWUpDOTk0Wkk1b2tmQ3RHOEV1VFVkM21aTVBHbUJ1c192Q2txREpEMA?oc=5",
+   "src": "재경일보",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-17",
+   "isNew": true
+  },
   {
    "kind": "policy",
    "date": "2026-12-14",
@@ -24,50 +35,6 @@
    "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
    "firstSeen": "2026-12-14",
    "isNew": false
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-09",
-   "title": "‘서민주담대’ 보금자리론…귀한 고정금리인데 인기 시들해진 이유",
-   "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5JY3FVOTNLQlZZSTZuckEzZXl4MmVDSk52emJmdzI3bmFsUWppLXlDTGhjNnVxYkhrUl96WnBJNmhiQXZsZWFFbGFnZ0JiRzUyalZZUA?oc=5",
-   "src": "매일경제",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-16",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-08",
-   "title": "금리 매력 '뚝'…5% 보금자리론, 실수요자도 '외면'",
-   "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxPMldJczhOekQ4bld0NGJyc1pKZWZCbGt4LUhTYWNRdE1Md0Y0Y2NQalQ3SjVnSUg2NnNwZ19SUkZvcjNzZ3VHUmFnZDdIcHBLcTVBWlRlVXY0akQxODdWRmRGcDJkRmdZWWg5MlR6bmNreUdBMjdTS29IVS1YLUZ4TFFVa2txRURhNGRtTWw5bG1sbzh4VFhoWXBEcnBKSUR6cEgzN0ZfSmpWQ2xFS0diWmY0bEVDUHBxQW95RjFaNXZNbXV0Tmo5MTYyV0gzZFMyaHVlWEE2WmFtbEdHU1o4ZnhPZDhrQVVxUDlOWTNWVHM1cGk3NHNkSlc3aEdPN3FiRmNQMUROaEZZRV9DM3F1QzVHTkgtWjM2?oc=5",
-   "src": "데일리안",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-16",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-03",
-   "title": "[아유경제_부동산] 올해 12월 보금자리론 금리 동결… 연 5~5.3%",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1QSWp2dU95YUZRMEpQeFlORDRidHJpVDN1dzJqaXZsRXZWSDdWTnNBT2dBUVdYdjQ3WXdDT2pfRXRxME5RVkY4LVZlcFdRYnhHUncyS042Ykl3WjZ1akJXYnRxUXdVcFoyV3c?oc=5",
-   "src": "areyou.co.kr",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-16",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-02",
-   "title": "주금공, 이달 보금자리론 금리 동결",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5YcWZEcG1mY0pyeUVxd2c0WjU2SXdNdzNILXE2emNTS3Q4SktoWkp0TVZmU09GZ0puY1ZNVlFlZWRuTjR3dWNJYjk3S1VqdHA4UmdTaTVhTXo3eDhlUmxwakNWUG1jQUNXVFJmRUZrWmlzMlU?oc=5",
-   "src": "마켓인",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-16",
-   "isNew": true
   }
  ]
 }

@@ -1,40 +1,6 @@
 {
  "v": 1,
- "builtAt": "2026-12-16T23:22:59.304Z",
- "asOf": 20261217,
- "items": [
-  {
-   "kind": "loan",
-   "date": "2026-12-16",
-   "title": "디딤돌대출·버팀목대출 자격과 금리 총정리",
-   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1hZFQtRHFJSEFkVTVqdm53eUpSemlyVXpXWWZvWUpDOTk0Wkk1b2tmQ3RHOEV1VFVkM21aTVBHbUJ1c192Q2txREpEMA?oc=5",
-   "src": "재경일보",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-17",
-   "isNew": true
-  },
-  {
-   "kind": "policy",
-   "date": "2026-12-14",
-   "title": "전월세 안정화 대책 연내 발표…공급 확대·청년 월세 지원 유력",
-   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GSWZ0UDZiU0ZzYTlTSXMyOWw3aDdmVGVxbWxJYjE2NmxuMmVqOWloUFAzNXdRT1NFZURYcTRXaklFZW5uaGFpdWhHZndKN3VnS0gzb2Q4WWI3UThj?oc=5",
-   "src": "뉴스핌",
-   "official": false,
-   "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
-   "firstSeen": "2026-12-15",
-   "isNew": false
-  },
-  {
-   "kind": "policy",
-   "date": "2026-12-14",
-   "title": "정부, 연내 전월세 시장 안정화 추가 대책 발표",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1oNEdHNDc3U2EzVlJyNnNnc0FJYW9CR1ktNTYyMklQZC0tN3VuSWFZa2RoS3EtZFBMNl9zdEtHdldRaHRKT214Ykd1RzVnOXVMeVJKVDlpNy03QUtKdzRaZV9XalhLQUFfT3c?oc=5",
-   "src": "nbn 시사경제",
-   "official": false,
-   "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
-   "firstSeen": "2026-12-14",
-   "isNew": false
-  }
- ]
+ "builtAt": "2026-12-17T20:55:01.595Z",
+ "asOf": 20261218,
+ "items": []
 }

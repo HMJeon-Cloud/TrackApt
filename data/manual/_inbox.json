@@ -1,6 +1,55 @@
 {
  "v": 1,
- "builtAt": "2026-12-17T20:55:01.595Z",
- "asOf": 20261218,
- "items": []
+ "builtAt": "2026-12-18T20:55:40.560Z",
+ "asOf": 20261219,
+ "items": [
+  {
+   "kind": "transit",
+   "line": "GTX-C 덕정~수원",
+   "what": "일정 변경",
+   "date": "2026-12-18",
+   "title": "평택시, GTX-C 평택지제역 정차 ‘차질 없이 추진’ 서정리역·평택역 GTX-C 정차 등 철도서비스 개선 검토",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE54d3p2Tm83SlI5bnNhd3FaeTNTZV9Nd19fNzRIenRxQ0xfM2hMU3hCQ1BETldsM01mSFBpOXVtUFA5QjZlRzJEdHVxRXZYa0FqT0xWWDNXNzRQNDZLOW9J?oc=5",
+   "src": "세계환경신문",
+   "official": false,
+   "todo": "data/manual/transit.json 에서 'GTX-C 덕정~수원' 의 status·open·note 를 확인해 주세요",
+   "firstSeen": "2026-12-19",
+   "isNew": true
+  },
+  {
+   "kind": "transit",
+   "line": "GTX-C 덕정~수원",
+   "what": "일정 변경",
+   "date": "2026-12-18",
+   "title": "평택시, GTX-C 평택지제역 정차 차질 없이 추진",
+   "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5keTV0dHZyZ1d2R3hNeFhDbHEtVFNzRDNtSUhWZEdfd01QZ05MWVBYc19JUWpESGtJNnNaNzVlQW9TTGc?oc=5",
+   "src": "뉴스팟",
+   "official": false,
+   "todo": "data/manual/transit.json 에서 'GTX-C 덕정~수원' 의 status·open·note 를 확인해 주세요",
+   "firstSeen": "2026-12-19",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-16",
+   "title": "디딤돌대출·버팀목대출 자격과 금리 총정리",
+   "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1hZFQtRHFJSEFkVTVqdm53eUpSemlyVXpXWWZvWUpDOTk0Wkk1b2tmQ3RHOEV1VFVkM21aTVBHbUJ1c192Q2txREpEMA?oc=5",
+   "src": "재경일보",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-19",
+   "isNew": true
+  },
+  {
+   "kind": "policy",
+   "date": "2026-12-14",
+   "title": "전월세 안정화 대책 연내 발표…공급 확대·청년 월세 지원 유력",
+   "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9GSWZ0UDZiU0ZzYTlTSXMyOWw3aDdmVGVxbWxJYjE2NmxuMmVqOWloUFAzNXdRT1NFZURYcTRXaklFZW5uaGFpdWhHZndKN3VnS0gzb2Q4WWI3UThj?oc=5",
+   "src": "뉴스핌",
+   "official": false,
+   "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
+   "firstSeen": "2026-12-19",
+   "isNew": true
+  }
+ ]
 }

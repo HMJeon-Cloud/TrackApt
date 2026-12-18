@@ -1,83 +1,17 @@
 {
- "builtAt": "2026-12-17T20:56:43.354Z",
+ "builtAt": "2026-12-18T11:18:37.334Z",
  "steps": [
-  "unsold 실패: fetch failed",
-  "unsold: 이번 수집 실패 — 지난 수집분 유지(마지막 성공 2026-12-16T23:23:21.830Z)",
-  "index 실패: fetch failed",
-  "index: 이번 수집 실패 — 지난 수집분 유지(마지막 성공 2026-12-16T23:23:50.921Z)",
-  "KOSIS permits 실패: fetch failed",
-  "KOSIS starts 실패: fetch failed",
-  "KOSIS completes 실패: fetch failed",
-  "supply permits: 이번 수집 실패 → 지난 수집분 유지",
-  "supply starts: 이번 수집 실패 → 지난 수집분 유지",
-  "supply completes: 이번 수집 실패 → 지난 수집분 유지",
-  "supply OK",
-  "R-ONE 주간 이어 받기(최근 8주) · 2124행",
-  "R-ONE 주간 지수 서울 104주 ~20261214 · 자치구 25개",
-  "R-ONE 주간 지역 236개 · 최근 5주",
-  "R-ONE 주간 전세 서울 104주 ~20261214",
-  "weekly OK",
+  "unsold 건너뜀(ONLY=subs)",
+  "index 건너뜀(ONLY=subs)",
+  "supply 건너뜀(ONLY=subs)",
+  "weekly 건너뜀(ONLY=subs)",
   "무순위 주택형 60단지",
   "당첨 가점 행 1763 → 단지 73 (경쟁률 단지와 겹침 50)",
   "경쟁률 행 1762 → 단지 152 (이름 붙은 곳 113)",
   "분양가 비교 152단지 · 못 맞춘 곳 18 (더루나스535, 두산위브 시그니처 광양, 아크메르 동탄 99, 아크메르 동탄 95, 한양립스 에듀포레(조합원 취소분))",
   "청약 공고 175건(접수 중 2 · 예정 14) · 경쟁률 80 · 분양가 있는 단지 175",
   "subs OK",
-  "금리 비교: 이번 주 수집분 유지(20261214)",
-  "rates OK"
- ],
- "roneSample": [
-  {
-   "STATBL_ID": "T244183132827305",
-   "DTACYCLE_CD": "WK",
-   "WRTTIME_IDTFR_ID": "202643",
-   "GRP_ID": null,
-   "GRP_NM": null,
-   "CLS_ID": 50224,
-   "CLS_NM": "포항시",
-   "ITM_ID": 10001,
-   "ITM_NM": "지수",
-   "DTA_VAL": 98.1775781908483,
-   "UI_NM": "지수",
-   "GRP_FULLNM": null,
-   "CLS_FULLNM": "경북>포항시",
-   "ITM_FULLNM": "지수",
-   "WRTTIME_DESC": "2026-10-19"
-  },
-  {
-   "STATBL_ID": "T244183132827305",
-   "DTACYCLE_CD": "WK",
-   "WRTTIME_IDTFR_ID": "202643",
-   "GRP_ID": null,
-   "GRP_NM": null,
-   "CLS_ID": 50073,
-   "CLS_NM": "만안구",
-   "ITM_ID": 10001,
-   "ITM_NM": "지수",
-   "DTA_VAL": 103.26159429665,
-   "UI_NM": "지수",
-   "GRP_FULLNM": null,
-   "CLS_FULLNM": "경기>경부1권>안양시>만안구",
-   "ITM_FULLNM": "지수",
-   "WRTTIME_DESC": "2026-10-19"
-  },
-  {
-   "STATBL_ID": "T244183132827305",
-   "DTACYCLE_CD": "WK",
-   "WRTTIME_IDTFR_ID": "202643",
-   "GRP_ID": null,
-   "GRP_NM": null,
-   "CLS_ID": 50238,
-   "CLS_NM": "창원시",
-   "ITM_ID": 10001,
-   "ITM_NM": "지수",
-   "DTA_VAL": 100.684116379428,
-   "UI_NM": "지수",
-   "GRP_FULLNM": null,
-   "CLS_FULLNM": "경남>창원시",
-   "ITM_FULLNM": "지수",
-   "WRTTIME_DESC": "2026-10-19"
-  }
+  "rates 건너뜀(ONLY=subs)"
  ],
  "subsSample": [
   {
@@ -238,8 +172,5 @@
    "TOP_SCORE": "-"
   }
  ],
- "errors": [
-  "unsold: fetch failed",
-  "index: fetch failed"
- ]
+ "errors": []
 }

@@ -1,31 +1,6 @@
 {
  "v": 1,
- "builtAt": "2026-12-19T20:05:58.909Z",
- "asOf": 20261220,
- "items": [
-  {
-   "kind": "transit",
-   "line": "GTX-C 덕정~수원",
-   "what": "일정 변경",
-   "date": "2026-12-19",
-   "title": "평택시, GTX-C 평택지제역 정차 ‘차질 없이 추진’",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1DTnlLXzFXME5Yb0d4OUhYTkVIUGRsYlEydTJIclU4elVhNFp6OFg3dVE1TzdENzVXTkJpQVhhUF9naEFEeGdMV1ZoRUJ0WVlKSEk2MU9OcHBHSHM2ajVTNjdVSldvTl9S?oc=5",
-   "src": "수도권지역뉴스",
-   "official": false,
-   "todo": "data/manual/transit.json 에서 'GTX-C 덕정~수원' 의 status·open·note 를 확인해 주세요",
-   "firstSeen": "2026-12-19",
-   "isNew": false
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-09",
-   "title": "‘서민주담대’ 보금자리론…귀한 고정금리인데 인기 시들해진 이유",
-   "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE5kM283M3FvNEZ6ODVGYWRXQnl0OU82Y2twQ0FhVE1SdGhPSjQzS0JVQlEzcU5DYUhBZ3BoZUl2QjdIbVEyTEE?oc=5",
-   "src": "매일경제",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-20",
-   "isNew": true
-  }
- ]
+ "builtAt": "2026-12-20T20:25:41.768Z",
+ "asOf": 20261221,
+ "items": []
 }

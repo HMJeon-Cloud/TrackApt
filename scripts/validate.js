@@ -29,6 +29,9 @@ if (M) {
     var d = Math.abs(sum / gn - 1); cnt++; if (d > worst) { worst = d; worstYm = ymOf(i); }
   }
   add("A2", worst > 0.02 ? "warn" : "ok", "전국 건수 = 시·군·구 합", cnt + "개월 비교 · 최대 차이 " + (worst * 100).toFixed(2) + "%" + (worstYm ? " (" + worstYm + ")" : ""));
+  /* A2b v15.0 확정된 최근 6개월에 갑자기 0건이 된 지역 — 빈 응답이 장부를 덮은 흔적(2026.11.28 사례) */
+  var holes = {}; codes.forEach(function (c) { ["s", "r"].forEach(function (kd) { var S = M.regions[c][kd]; if (!S) return; for (var i = N - 8; i < N; i++) { if (provIdx.indexOf(i) >= 0) continue; var v0 = at(S, "n", i), pv = [at(S, "n", i - 1), at(S, "n", i - 2), at(S, "n", i - 3)].filter(function (x) { return x > 0; }); if (!v0 && pv.length && Math.max.apply(null, pv) >= 10) { var k = ymOf(i) + (kd === "s" ? " 매매" : " 전월세"); holes[k] = (holes[k] || 0) + 1; } } }); });
+  var hk = Object.keys(holes); add("A2b", hk.some(function (k) { return holes[k] >= 5; }) ? "error" : hk.length ? "info" : "ok", "확정 달이 비어 버린 지역(직전 달 10건↑인데 0건)", hk.length ? hk.map(function (k) { return k + " " + holes[k] + "곳"; }).join(" · ") : "없음");
   /* A3 시·도 묶음 = 소속 합 */
   var sdWorst = [];
   Object.keys(M.groups).filter(function (k) { return k !== "전국"; }).forEach(function (sd) {

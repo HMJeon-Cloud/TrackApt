@@ -65,7 +65,8 @@ async function gemini(body, key) {
 }
 module.exports = async (req, res) => {
   res.setHeader("Cache-Control", "no-store");
-  const OWN = process.env.OWNER_KEY || "";
+  const OWN = process.env.OWNER_KEY || "", MY = process.env.AI_VIA !== "api";   // v15.1 기본은 '내 클로드' — 그림도 api/ai 의 draw(벡터)로. 유료 이미지 API 는 AI_VIA=api 일 때만
+  if (req.method === "GET" && MY) return res.status(200).json({ ok: !!OWN, provider: "claude", via: "my", model: "내 클로드(벡터 그림)" });
   if (req.method === "GET") {   // 설정 확인용 — 키 값은 돌려주지 않는다
     const prov = process.env.IMG_PROVIDER || (process.env.OPENAI_API_KEY ? "openai" : process.env.GEMINI_API_KEY ? "gemini" : "");
     return res.status(200).json({ ok: !!prov && !!OWN, provider: prov || null, model: prov === "gemini" ? (process.env.GEMINI_IMG_MODEL || "gemini-2.5-flash-image") : prov ? (process.env.IMG_MODEL || "gpt-image-2.5-flare") + " / 보정 " + (process.env.IMG_EDIT_MODEL || process.env.IMG_MODEL || "gpt-image-2.5-sunburst") : null });
@@ -78,6 +79,7 @@ module.exports = async (req, res) => {
   if (typeof body === "string") { try { body = JSON.parse(body); } catch (e) { body = {}; } }
   body = body || {};
   if (!same(body.t, tokenOf(OWN))) return res.status(401).json({ ok: false, error: "주인 인증이 필요합니다" });
+  if (MY) return res.status(409).json({ ok: false, error: "그림도 '내 클로드'로 그립니다 — 앱을 새로고침한 뒤 다시 눌러 주세요" });
   if (!body.prompt || String(body.prompt).length > 4000) return res.status(400).json({ ok: false, error: "프롬프트가 비었거나 너무 깁니다" });
   const prov = process.env.IMG_PROVIDER || (process.env.OPENAI_API_KEY ? "openai" : process.env.GEMINI_API_KEY ? "gemini" : "");
   try {

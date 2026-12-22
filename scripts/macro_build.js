@@ -277,6 +277,8 @@ async function rss(feeds, days, max, mustRe) {
     try {
       var official = feeds[i].indexOf(KOREAKR_BASE) === 0, dept = official ? (feeds[i].match(/dept_(\w+)\.xml/) || [])[1] : null;
       var xml = await getText(feeds[i]), re = /<item>([\s\S]*?)<\/item>/g, m, cnt = 0;
+      /* v15.0 구글 뉴스가 자동 요청을 막은 날(제목 0건) — 간격을 두고 두 번 더 */
+      for (var rt = 1; !official && rt <= 2 && !/<item>/.test(xml); rt++) { await new Promise(function (ok) { setTimeout(ok, 4000 * rt); }); xml = await getText(feeds[i]); }
       while ((m = re.exec(xml))) {
         var it = m[1], title = unesc((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1]);
         if (!official) title = title.replace(/\s+-\s+[^-]+$/, "");      /* 구글 뉴스는 제목 끝에 " - 언론사" 가 붙는다 (GTX-A 같은 붙임표는 건드리지 않음) */
@@ -388,6 +390,9 @@ async function rss(feeds, days, max, mustRe) {
     news: merge(pressPick(T_RE, 14, 6), await rss([gnews("GTX 개통 OR GTX 착공 OR GTX 노선"), gnews("지하철 연장 개통 OR 신설 노선 착공 OR 광역철도")], 14, 12, T_RE), 12) };
   out.loans = { manual: readJson(path.join(ROOT, "data", "manual", "loans.json"), { programs: [] }),
     news: merge(pressPick(/디딤돌|보금자리|버팀목|신생아|주택담보|DSR|전세대출/, 14, 6), await rss([gnews("디딤돌대출 OR 보금자리론 OR 신생아특례대출"), gnews("주택담보대출 한도 OR DSR 규제 OR 전세대출 규제")], 14, 12, L_RE), 12) };
+  /* v15.0 셋 다 비면 막힌 날 — 지난 수집분을 3일까지 그대로 두고 언제 것인지 적는다(newsKept) */
+  var newsNone = !out.policy.news.length && !out.transit.news.length && !out.loans.news.length;
+  if (newsNone) { var pv = readJson(OUT_P, null), pAt = pv && (pv.newsKept || pv.builtAt); if (pv && pAt && Date.now() - new Date(pAt) < 3 * 86400000) { ["policy", "transit", "loans"].forEach(function (k) { out[k].news = (pv[k] && pv[k].news) || []; }); out.newsKept = pAt; log("기사를 받지 못해 지난 수집분(" + String(pAt).slice(0, 10) + ")을 유지합니다"); } }
   log("대책 기사 " + out.policy.news.length + " · 교통 " + out.transit.news.length + " · 대출 " + out.loans.news.length);
 
   /* ⑤-2 (v8.2) 예정 소식 — 보도자료·기사 제목에서 '앞으로 일어날 일'을 골라 둔다 (한주·한달 예상 코너의 "기사에서 본 예정" 칸, 확인 필요) */

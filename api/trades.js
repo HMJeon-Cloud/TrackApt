@@ -102,7 +102,7 @@ function aptOnly(items, kind) {
   Object.keys(byDay).forEach(function (d) {
     var L = byDay[d]; if (L.length < 5) return;
     var kn = L.filter(known).length, dr = L.filter(isDirect).length;
-    if (kn ? dr / L.length >= 0.6 : L.length >= 8) L.forEach(function (t) { bad.add(t); });
+    if (L.length >= 20 || (kn ? dr / L.length >= 0.6 : L.length >= 8)) L.forEach(function (t) { bad.add(t); });
   });
   keep.forEach(function (t) {
     var g = byApt[t.dong + "|" + t.apt];

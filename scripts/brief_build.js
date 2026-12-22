@@ -70,10 +70,16 @@ function finalYmAsOf(today) {
   }
   return best;
 }
+/* v15.0 빈 응답 막기 — 2026.11.28 밤, 국토부 응답이 전부 '0건'으로 와서 253곳의 8월 매매·9월 전월세가 0으로 덮였고, 창(4개월)이 지나가 스스로 되돌아오지 못했다.
+   → 장부에 값이 있던 달이 갑자기 비거나(0건) 확정된 달이 절반 아래로 줄면 새 값을 쓰지 않고 있던 값을 지킨다. */
+var KEPT_CELLS = 0;
+function emptied(now, was, fin) { return was >= 5 && (now === 0 || (fin && now < was * 0.5)); }
 function saveMonthly(lawd, cells, finalBefore, keepFrom) {
   var p = path.join(MO_DIR, lawd + ".json"), L; try { L = JSON.parse(fs.readFileSync(p, "utf8")); } catch (e) { L = { v: 1, m: {}, raw: {} }; }
   Object.keys(cells).forEach(function (ym) {
     var c = cells[ym], old = L.m[ym] || {};
+    if (c.n != null && emptied(c.n, old.n || 0, old.final)) { c.n = null; KEPT_CELLS++; }
+    if (c.rn != null && emptied(c.rn, old.rn || 0, old.final)) { c.rn = null; KEPT_CELLS++; }
     var rec = { n: c.n != null ? c.n : old.n, p: c.n != null ? med3(c.p) : old.p, a84: c.n != null ? med3(c.a84) : old.a84, a59: c.n != null ? med3(c.a59) : old.a59,
       rn: c.rn != null ? c.rn : old.rn, j: c.rn != null ? c.j : old.j, d84: c.rn != null ? med3(c.d84) : old.d84, d59: c.rn != null ? med3(c.d59) : old.d59, final: Number(ym) <= finalBefore };
     L.m[ym] = rec;
@@ -126,6 +132,7 @@ async function getJson(url, tries) {
      ① 전용 30㎡ 미만 → 도시형생활주택(원룸형) 추정 (매매·전월세 공통)
      ② 한 단지에서 같은 날 5건 이상, 그중 60% 이상이 직거래 → 일괄 거래 추정 (매매만)
         (2021.11 이전 신고는 거래유형이 비어 있어 같은 날 8건 이상이면 일괄로 본다)
+        v15.1 같은 날 20건 이상이면 중개거래여도 일괄로 본다(2026.12.10 금천구 W컨템포287 하루 129건 — 그 구 30일 거래의 75%라 '거래 급증 1위'로 잘못 보였다)
      ③ 한 단지에서 한 달 직거래 10건 이상이고 그 단지 거래의 70% 이상 → 일괄·분양전환 추정 (그 직거래만)
    items 는 같은 시군구·같은 달 목록이어야 한다. 반환: { items, dropped:[{…t, why:"small"|"bulk"}] } */
 var APT_MIN_AREA = 30;
@@ -148,7 +155,7 @@ function aptOnly(items, kind) {
   Object.keys(byDay).forEach(function (d) {
     var L = byDay[d]; if (L.length < 5) return;
     var kn = L.filter(known).length, dr = L.filter(isDirect).length;
-    if (kn ? dr / L.length >= 0.6 : L.length >= 8) L.forEach(function (t) { bad.add(t); });
+    if (L.length >= 20 || (kn ? dr / L.length >= 0.6 : L.length >= 8)) L.forEach(function (t) { bad.add(t); });
   });
   keep.forEach(function (t) {
     var g = byApt[t.dong + "|" + t.apt];
@@ -570,7 +577,7 @@ async function summarize(lawd, today) {
     /* 신고가 — 평형대별로 골라 볼 수 있게 넉넉히 20곳 */
     newHigh: highs.filter(function (g) { return g.up != null && g.up > 0; }).sort(function (a, b) { return b.up - a.up; }).slice(0, 20),
     /* 역대 신고가 — 장부가 덮는 기간(hiFrom~) 안에서 가장 높았던 값을 넘긴 단지 */
-    newHighAll: highs.filter(function (g) { return g.upAll != null && g.upAll > 0; }).sort(function (a, b) { return b.upAll - a.upAll; }).slice(0, 20),
+    newHighAll: highs.filter(function (g) { return g.upAll != null && g.upAll > 0; }).sort(function (a, b) { return b.upAll - a.upAll; }).slice(0, 150),   /* v15.0 20곳에서 자르던 것을 넓힘 — 신고가가 많은 구는 20에서 잘려 건수·비율이 적게 나왔다 */
     hiFrom: hi.from, hiTo: hi.to,
     leaders: LDR,
     /* 최근 30일 창에서 뺀 거래 — 도시형생활주택 추정(small) · 일괄 거래 추정(bulk) · 많이 뺀 단지 3곳(bulkApts) */
@@ -585,61 +592,65 @@ async function summarize(lawd, today) {
   };
 }
 
-/* ── 뉴스 제목 (구글 뉴스 RSS) ── */
-var FEEDS = [
-  "https://news.google.com/rss/search?q=" + encodeURIComponent("아파트 실거래") + "&hl=ko&gl=KR&ceid=KR:ko",
-  "https://news.google.com/rss/search?q=" + encodeURIComponent("부동산 규제 OR 대출 OR 분양") + "&hl=ko&gl=KR&ceid=KR:ko"
-];
-/* v9.34 주제별 제목(인사이트 '상승론 vs 하락론'·'속사정' 재료) — 제목만, 내용은 확인하지 않음. 하루 4회 추가 호출 */
+/* ── 기사 제목 ──
+   v15.0 구글 뉴스는 자동 요청을 자주 막는다(2026.12.17·12.21 밤에는 여섯 피드가 모두 0건이라 기사 칸이 비었다).
+   ① 비면 간격을 두고 두 번 더 ② 언론사 RSS(경제·부동산)도 함께 받아 부동산 기사만 고름 ③ 그래도 적으면 지난 수집분을 '언제 것인지' 적어 유지(3일까지). 제목·출처·주소·날짜만 쓴다. */
+var GN = function (q) { return "https://news.google.com/rss/search?q=" + encodeURIComponent(q) + "&hl=ko&gl=KR&ceid=KR:ko"; };
+var FEEDS = [GN("아파트 실거래"), GN("부동산 규제 OR 대출 OR 분양")];
+var PRESS_FEEDS = String(process.env.PRESS_FEEDS || "").split(/[,\s]+/).filter(Boolean).concat([
+  "https://www.segye.com/Articles/RSSList/segye_economy.xml|세계일보",
+  "https://www.segyefn.com/views/rss/property.xml|세계비즈",
+  "https://www.mk.co.kr/rss/50300009/|매일경제",
+  "https://www.hankyung.com/feed/realestate|한국경제",
+  "https://www.yna.co.kr/rss/economy.xml|연합뉴스",
+  "https://www.korea.kr/rss/dept_molit.xml|국토교통부",
+  "https://www.korea.kr/rss/dept_fsc.xml|금융위원회"]);
+var ESTATE_RE = /아파트|부동산|주택|집값|전세|월세|분양|청약|재건축|재개발|토지거래|토허|주담대|LTV|DSR|기준금리|금통위|임대차|미분양|공시가|양도세|종부세|보유세|규제지역|매매가|전셋값/;
+/* v9.34 주제별 제목(인사이트 '상승론 vs 하락론'·'속사정' 재료) — 제목만, 내용은 확인하지 않음 */
 var TOPIC_FEEDS = { bull: "집값 상승 전망 OR 더 오른다 OR 상승세 OR 신고가", bear: "집값 하락 전망 OR 고점 OR 거품 OR 하락 전환 OR 경매 급증", policy: "토지거래허가 OR 대출 규제 OR 양도세 OR 보유세 OR 장기보유특별공제 OR 실거주 의무", rate: "기준금리 OR 주담대 금리 OR 금통위" };
+/* 주제 피드가 막힌 날 — 받은 제목을 낱말로 나눈다(앞에서부터 먼저 맞는 곳 하나) */
+var TOPIC_RE = [["rate", /기준금리|주담대|금통위|대출 ?금리|가산금리|코픽스/], ["policy", /토지거래|토허|규제|대책|LTV|DSR|양도세|보유세|종부세|공시가|실거주 의무|공급 ?대책|국토부|금융위/], ["bear", /하락|급락|꺾|약세|한파|경매|미분양|급매|침체|마이너스|거래절벽|내림/], ["bull", /상승|신고가|오른|올라|급등|강세|반등|껑충|최고가/]];
 var STOP = ["아파트", "부동산", "서울", "기자", "뉴스", "오늘", "이번", "지난", "관련", "위해", "대한", "통해", "것으로", "있다", "했다", "한다", "된다",
   "등", "및", "더", "vs", "속", "중", "전", "후", "년", "월", "일", "억", "만", "곳", "명"];
 function unesc(s) {
   return String(s || "").replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/<[^>]+>/g, "").trim();
 }
-async function feedItems(url) {
-  var out = [];
-  var xml = await (await fetch(url, { headers: { "user-agent": "TrackApt-brief-build/1.0" } })).text();
-  var re = /<item>([\s\S]*?)<\/item>/g, m;
-  while ((m = re.exec(xml))) {
-    var it = m[1], title = unesc((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1]).replace(/\s*-\s*[^-]+$/, "");
-    if (!title) continue;
-    out.push({ t: title, u: unesc((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1]), d: unesc((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]), s: unesc((it.match(/<source[^>]*>([\s\S]*?)<\/source>/) || [])[1]) });
+var FEED_LOG = [];
+async function feedItems(url, name) {
+  var out = [], host = (url.match(/^https?:\/\/([^\/]+)/) || [])[1] || "";
+  for (var k = 0; k < 3; k++) {
+    var ac = new AbortController(), t = setTimeout(function () { ac.abort(); }, 15000), st = 0, xml = "";
+    try { var r = await fetch(url, { signal: ac.signal, headers: { "user-agent": "Mozilla/5.0 (compatible; TrackApt/15; +https://track-apt.vercel.app)", accept: "application/rss+xml, application/xml, text/xml, */*" } }); st = r.status; xml = r.ok ? await r.text() : ""; } catch (e) { st = e.name === "AbortError" ? "시간 초과" : (e.message || "오류"); } finally { clearTimeout(t); }
+    var re = /<item[ >]([\s\S]*?)<\/item>/g, m;
+    while ((m = re.exec(xml))) {
+      var it = m[1], g = function (tag) { return unesc((it.match(new RegExp("<" + tag + "[^>]*>([\\s\\S]*?)<\\/" + tag + ">")) || [])[1]); };
+      var title = g("title"); if (!name) title = title.replace(/\s*-\s*[^-]+$/, ""); if (!title) continue;
+      out.push({ t: title, u: g("link"), d: g("pubDate") || g("dc:date"), s: name || g("source") });
+    }
+    if (out.length || name) { FEED_LOG.push(host + " " + out.length); return out; }      /* 언론사 피드는 한 번만 */
+    if (k < 2) await sleep(4000 * (k + 1)); else FEED_LOG.push(host + " 0(" + st + ")");
   }
   return out;
 }
-async function newsTopics() {
-  var out = {}, two = Date.now() - 14 * 86400000, keys = Object.keys(TOPIC_FEEDS);
-  for (var i = 0; i < keys.length; i++) {
-    try {
-      var L = await feedItems("https://news.google.com/rss/search?q=" + encodeURIComponent("아파트 " + TOPIC_FEEDS[keys[i]]) + "&hl=ko&gl=KR&ceid=KR:ko"), seen = {};
-      L = L.filter(function (it) { var k = it.t.replace(/\s/g, ""); if (seen[k]) return false; seen[k] = 1; var d = new Date(it.d); return !isFinite(d) || d >= two; });
-      L.sort(function (a, b) { return new Date(b.d) - new Date(a.d); });
-      out[keys[i]] = L.slice(0, 10).map(function (it) { return { t: it.t, u: it.u, d: isFinite(new Date(it.d)) ? new Date(it.d).toISOString().slice(0, 10) : "", s: it.s }; });
-    } catch (e) { console.warn("주제 피드 실패(" + keys[i] + "):", e.message); out[keys[i]] = []; }
-  }
-  return out;
-}
+/* 국내 주택시장과 무관한 제목(해외 통계 · 정당 논평 · 광고성 순위)은 뺀다 */
+var NEWS_NO = /카타르|두바이|사우디|베트남|일본|도쿄|중국|홍콩|싱가포르|런던|영국|뉴욕|캐나다|호주|독일|IndexBox|뉴스 및 통계|대변인|논평|\[부고\]|\[인사\]|분양가 상담|선착순|잔여세대 특별/;
+function newsKey(t) { return String(t || "").replace(/[^가-힣A-Za-z0-9]/g, "").slice(0, 40); }
+function newsDay(d) { var x = new Date(d); return isFinite(x) ? new Date(x.getTime() + 9 * 3600000).toISOString().slice(0, 10) : ""; }
 async function news() {
-  var all = [], seen = {};
-  for (var i = 0; i < FEEDS.length; i++) {
-    try {
-      var xml = await (await fetch(FEEDS[i], { headers: { "user-agent": "TrackApt-brief-build/1.0" } })).text();
-      var re = /<item>([\s\S]*?)<\/item>/g, m;
-      while ((m = re.exec(xml))) {
-        var it = m[1];
-        var title = unesc((it.match(/<title>([\s\S]*?)<\/title>/) || [])[1]).replace(/\s*-\s*[^-]+$/, "");
-        if (!title || seen[title.replace(/\s/g, "")]) continue;
-        seen[title.replace(/\s/g, "")] = 1;
-        all.push({ t: title, u: unesc((it.match(/<link>([\s\S]*?)<\/link>/) || [])[1]),
-          d: unesc((it.match(/<pubDate>([\s\S]*?)<\/pubDate>/) || [])[1]), s: unesc((it.match(/<source[^>]*>([\s\S]*?)<\/source>/) || [])[1]) });
-      }
-    } catch (e) { console.warn("뉴스 피드 실패:", e.message); }
-  }
+  var all = [], seen = {}, push = function (L) { L.forEach(function (it) { var k = newsKey(it.t); if (!k || seen[k] || NEWS_NO.test(it.t + " " + (it.s || ""))) return; seen[k] = 1; all.push(it); }); };
+  for (var i = 0; i < FEEDS.length; i++) { try { push(await feedItems(FEEDS[i])); } catch (e) { console.warn("기사 피드 실패:", e.message); } }
+  for (var p = 0; p < PRESS_FEEDS.length; p++) { var q = PRESS_FEEDS[p].split("|"); try { push((await feedItems(q[0], q[1] || "언론사")).filter(function (it) { return ESTATE_RE.test(it.t); })); } catch (e) { console.warn("언론사 피드 실패:", q[0], e.message); } }
   all.sort(function (a, b) { return new Date(b.d) - new Date(a.d); });
-  var week = Date.now() - 7 * 86400000;
-  var recent = all.filter(function (it) { var d = new Date(it.d); return !isFinite(d) || d >= week; });
+  var now = Date.now(), fresh = function (it, days) { var d = new Date(it.d); return isFinite(d) && d >= now - days * 86400000 && d <= now + 86400000; };
+  var recent = all.filter(function (it) { return fresh(it, 7); });
+  var topics = {}, keys = Object.keys(TOPIC_FEEDS);
+  for (var j = 0; j < keys.length; j++) {
+    var L = []; try { L = await feedItems(GN("아파트 " + TOPIC_FEEDS[keys[j]])); } catch (e) { console.warn("주제 피드 실패(" + keys[j] + "):", e.message); }
+    var s2 = {}; topics[keys[j]] = L.filter(function (it) { var k = newsKey(it.t); if (!k || s2[k] || !fresh(it, 14) || NEWS_NO.test(it.t + " " + (it.s || ""))) return false; s2[k] = 1; return true; }).sort(function (a, b) { return new Date(b.d) - new Date(a.d); }).slice(0, 10).map(function (it) { return { t: it.t, u: it.u, d: newsDay(it.d), s: it.s }; });
+  }
+  /* 주제 피드가 비면 받은 제목에서 채운다 */
+  recent.forEach(function (it) { for (var k = 0; k < TOPIC_RE.length; k++) if (TOPIC_RE[k][1].test(it.t)) { var T = topics[TOPIC_RE[k][0]]; if (T.length < 6 && !T.some(function (x) { return newsKey(x.t) === newsKey(it.t); })) T.push({ t: it.t, u: it.u, d: newsDay(it.d), s: it.s }); break; } });
   var cnt = {};
   recent.forEach(function (it) {
     var seenW = {};
@@ -649,10 +660,17 @@ async function news() {
       seenW[w] = 1; cnt[w] = (cnt[w] || 0) + 1;
     });
   });
-  var topics = await newsTopics();
-  return { items: recent.slice(0, 30), keywords: Object.keys(cnt).map(function (k) { return [k, cnt[k]]; })
-    .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 14), topics: topics, topicsAt: new Date().toISOString().slice(0, 10) };
+  var out = { items: recent.slice(0, 40), keywords: Object.keys(cnt).map(function (k) { return [k, cnt[k]]; })
+    .sort(function (a, b) { return b[1] - a[1]; }).slice(0, 14), topics: topics, topicsAt: new Date().toISOString().slice(0, 10), at: new Date().toISOString() };
+  console.log("기사 " + out.items.length + "건 · 피드 " + FEED_LOG.join(" / "));
+  /* 거의 못 받은 날 — 지난 수집분을 3일까지 유지(언제 것인지 kept 에 적어 화면이 그대로 밝힌다) */
+  if (out.items.length < 5) {
+    try { var old = (PREV_BRIEF || {}).news, at = old && (old.at || (old.topicsAt ? old.topicsAt + "T00:00:00Z" : "")); if (old && (old.items || []).length >= 5 && now - new Date(old.kept || at) < 3 * 86400000) { old.kept = old.kept || at; old.at = old.at || at; console.warn("기사를 거의 받지 못해 지난 수집분(" + String(old.kept).slice(0, 10) + ")을 유지합니다"); return old; } } catch (e) {}
+  }
+  return out;
 }
+/* 어제 결과 — 기사·지역 수집이 실패했을 때 되돌아갈 자리 */
+var PREV_BRIEF = null; try { PREV_BRIEF = JSON.parse(fs.readFileSync(path.join(ROOT, "brief_data.json"), "utf8")); } catch (e) {}
 
 /* ── 실행 ── */
 (async function main() {
@@ -679,6 +697,14 @@ async function news() {
     console.log("대장 실거래 장부 — " + LEAD_STAT.n + "곳 · 거래 " + LEAD_STAT.trades + "건 · " + LEAD_START + "까지 채운 지역 " + LEAD_STAT.done + "/" + LEAD_STAT.n + " · 가장 덜 채운 곳 " + LEAD_STAT.minFrom + "부터" + (LEAD_STAT.re ? " · 새 대장의 과거를 다시 훑는 중 " + LEAD_STAT.re + "곳" : "") + " · 대장 후보를 못 고른 지역 " + skip + " · 호출 " + CALLS + " · 실패호출 " + FAILS + " · " + Math.round((Date.now() - t0) / 1000) + "초");
     return;
   }
+  /* v15.0 국토부 응답 점검 — 어제 자료에서 거래가 가장 많은 세 곳의 지난달이 비어 있으면 API 쪽 문제다. 5분 간격으로 세 번 기다려 보고, 그래도 비면 아무것도 쓰지 않고 끝낸다(어제 자료 유지) */
+  for (var hc = 0; hc < 4 && !process.env.SKIP_HEALTH; hc++) {
+    var HN = 0, pm = ymPrev(ymOf(today)), HC = PREV_BRIEF && PREV_BRIEF.regions ? Object.keys(PREV_BRIEF.regions).sort(function (x, y) { return ((PREV_BRIEF.regions[y] || {}).count || 0) - ((PREV_BRIEF.regions[x] || {}).count || 0); }).slice(0, 3) : ["11710", "11680", "11350"];
+    for (var hi2 = 0; hi2 < HC.length; hi2++) { try { HN += (await trades(HC[hi2], "sale", pm)).length; } catch (e) {} }
+    if (HN >= 20) break;
+    if (hc === 3) { console.error("국토부 실거래가 비어 있습니다(거래가 가장 많던 세 곳 " + HC.join("·") + " 의 " + pm + " 합계 " + HN + "건) — 어제 자료를 그대로 둡니다"); process.exit(3); }
+    console.warn("국토부 실거래 응답이 비어 있어 5분 뒤 다시 확인합니다(" + (hc + 1) + "/3)"); await sleep(Number(process.env.HEALTH_WAIT || 300000));
+  }
   var out = { v: 1, asOf: dayN(today), builtAt: new Date().toISOString(), window: [dayN(shiftDay(today, -30)), dayN(today)],
               leadRule: LEAD_RULE_V, leadWin: LEAD_WIN,   /* v14.4 대장 값 = 최근 leadWin 일 최고가 거래(없으면 1년 안 가장 최근 거래) */
               regions: {}, failed: [], news: null };
@@ -686,9 +712,15 @@ async function news() {
   await Promise.all(codes.map(async function (c) {
     try { out.regions[c] = await summarize(c, today); }
     catch (e) { out.failed.push(c); console.warn(c, "실패:", e.message); }
+    /* v15.0 받지 못한 지역은 어제 것을 남긴다(최대 5일, kept 에 그 날짜) */
+    if (!out.regions[c] || out.regions[c].error) { var pr = PREV_BRIEF && PREV_BRIEF.regions && PREV_BRIEF.regions[c], kd = pr && (pr.kept || PREV_BRIEF.asOf); if (pr && !pr.error && kd >= dayN(shiftDay(today, -5))) { pr.kept = kd; out.regions[c] = pr; } }
     done++;
     if (done % 25 === 0) console.log(done + "/" + codes.length + " · 호출 " + CALLS + " · " + Math.round((Date.now() - t0) / 1000) + "초");
   }));
+  /* v15.0 총량 점검 — 전국 30일 건수가 어제의 절반도 안 되면 응답이 빠진 날이다. 덮어쓰지 않는다 */
+  (function () { var sum = function (R) { return Object.keys(R || {}).reduce(function (a, c) { return a + ((R[c] && R[c].count) || 0); }, 0); }, nw = sum(out.regions), od = PREV_BRIEF ? sum(PREV_BRIEF.regions) : 0;
+    if (od > 5000 && nw < od * 0.5) { console.error("전국 30일 매매가 " + od + "건 → " + nw + "건으로 줄었습니다 — 응답 누락으로 보고 어제 자료를 그대로 둡니다"); process.exit(3); } })();
+  if (KEPT_CELLS) console.warn("월별 장부 — 빈 응답이라 있던 값을 지킨 칸 " + KEPT_CELLS + "개");
   out.news = await news();
   /* v9.5 '새로 들어온 신고' — 지난 실행까지 본 적 없는 거래만 센다(data/seen.json, 지문 + 처음 본 날).
      건수 차이로 추정하던 v8.2 방식은 해제 거래·하루 두 번 실행·규칙 변경에 흔들려 틀린 값을 냈다(예: 10.6 44건, 10.7 3,060건). */
@@ -760,6 +792,7 @@ async function news() {
   var froms = Object.keys(out.regions).map(function (c) { return out.regions[c].hiFrom || 999999; });
   out.hiFrom = Math.max.apply(null, froms.length ? froms : [0]);     /* 가장 덜 채운 지역 기준 */
   out.hiStart = HI_START;
+  out.hiCap = 150;                                                    /* 지역마다 담는 신고가 상한 — 이 값이 없으면 예전 자료(20건 상한) */
   console.log("몰림 단지 제외 " + ODD_LOG.length + "건" + (ODD_LOG.length ? " — " + ODD_LOG.slice(0, 15).join(" / ") : ""));
   out.hiDone = froms.filter(function (f) { return f <= HI_START; }).length;
   fs.writeFileSync(path.join(ROOT, "brief_data.json"), JSON.stringify(out));

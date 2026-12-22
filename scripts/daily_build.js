@@ -333,7 +333,7 @@ async function weekly(forceFull) {
   try {
     var today = kst(), y = Math.floor(today / 10000), rows = [];
     var PW = (readJson(OUT_P, {}) || {}).weekly || null, prevOk = !!(PW && PW.tbl === c.sale && PW.seoul && PW.seoul.length >= 100 && PW.all && PW.gu && Object.keys(PW.gu).length >= 25);
-    var full = forceFull || !prevOk || (!process.env.ONLY && new Date(Date.now() + 9 * 3600000).getUTCDay() === 1);
+    var full = forceFull || !prevOk || !(PW.reg && PW.reg.y) || (!process.env.ONLY && new Date(Date.now() + 9 * 3600000).getUTCDay() === 1);
     rows = await roneWk(c.sale, full); log("R-ONE 주간 " + (full ? "전체(3년)" : "이어 받기(최근 8주)") + " · " + rows.length + "행");
     if (!rows.length) { log("R-ONE 주간: 행 0 (표 " + c.sale + ")"); return null; }
     DBG.roneSample = rows.slice(0, 3);
@@ -348,7 +348,13 @@ async function weekly(forceFull) {
     /* v12.0 모든 지역(CLS_FULLNM 그대로)의 최근 5주만 weekly.reg 에 같이 담는다(전주 대비·4주 변동 지도용, 약 15KB) — 별도 파일(weekly_reg.json)·추가 요청 없음 */
     try { var full = {}; rows.forEach(function (r) { if (String(r.ITM_NM || "") !== itm) return; var m = String(r.WRTTIME_DESC || "").match(/(\d{4})-(\d\d)-(\d\d)/), v = num(r.DTA_VAL); if (!m || v == null) return; var f = String(r.CLS_FULLNM || r.CLS_NM || "").replace(/\s+/g, " ").trim(); if (!f) return; (full[f] = full[f] || {})[Number(m[1] + m[2] + m[3])] = v; });
       var weeks = out.seoul.slice(-5).map(function (p) { return p[0]; }), reg = {}; Object.keys(full).forEach(function (f) { var a5 = weeks.map(function (t) { return full[f][t] != null ? Math.round(full[f][t] * 1000) / 1000 : null; }); if (a5[a5.length - 1] != null) reg[f] = a5; });
-      out.reg = { weeks: weeks, r: reg }; log("R-ONE 주간 지역 " + Object.keys(reg).length + "개 · 최근 5주"); } catch (e) { log("R-ONE 지역 저장 실패: " + e.message); }
+      out.reg = { weeks: weeks, r: reg };
+      /* v15.0 1년 전 언저리(앞뒤 5주) 값도 같이 — 지역별 '1년 변화'를 거래 몇 건의 중위값 대신 공식 지수로 낸다.
+         이어 받기(최근 8주)인 날은 1년 전 값이 없으므로 지난번 것을 그대로 옮긴다(앱이 마지막 주의 364일 전과 맞는 주를 고른다) */
+      (function () { var dt = function (n) { return Date.UTC(Math.floor(n / 10000), Math.floor(n / 100) % 100 - 1, n % 100); }, want = dt(weeks[weeks.length - 1]) - 364 * 86400000, ws = {};
+        Object.keys(full).forEach(function (f) { Object.keys(full[f]).forEach(function (t) { if (Math.abs(dt(Number(t)) - want) <= 36 * 86400000) ws[t] = 1; }); }); ws = Object.keys(ws).map(Number).sort();
+        if (ws.length < 5) { if (PW && PW.reg && PW.reg.y) out.reg.y = PW.reg.y; return; }
+        var y = {}; Object.keys(reg).forEach(function (f) { var a = ws.map(function (t) { return full[f][t] != null ? Math.round(full[f][t] * 1000) / 1000 : null; }); if (a.some(function (v) { return v != null; })) y[f] = a; }); out.reg.y = { w: ws, r: y }; log("R-ONE 주간 지역 1년 전 값 " + Object.keys(y).length + "개 · " + ws[0] + "~" + ws[ws.length - 1]); })(); log("R-ONE 주간 지역 " + Object.keys(reg).length + "개 · 최근 5주"); } catch (e) { log("R-ONE 지역 저장 실패: " + e.message); }
     /* v12.0 자체 점검 — 주간 지수는 한 주에 1% 넘게 움직인 적이 없다. 서울·전국에서 그런 주가 보이면 받은 값이 틀린 것이므로 버리고 KOSIS 로 */
     var jump = [out.seoul, out.all].some(function (A) { for (var i = 1; i < A.length; i++) if (Math.abs(A[i][1] / A[i - 1][1] - 1) > 0.015 || A[i][1] < 40 || A[i][1] > 250) return true; return false; }); if (jump) { if (!full) { log("R-ONE 주간: 이어 붙인 값이 튐 — 3년치를 통째로 다시 받는다"); return await weekly(true); } log("R-ONE 주간: 한 주 1.5% 넘는 변동 또는 범위 밖 값 — 버리고 KOSIS 로"); return null; }
     /* v11.3 주간 전세가격지수 — 표 ID 를 짐작하지 않고 R-ONE 표 목록(SttsApiTbl)에서 이름으로 찾아 daily_codes.json 에 적어 둔다 */

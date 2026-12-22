@@ -34,6 +34,21 @@ fs.readdirSync(MO_DIR).forEach(function (f) {
   ledger[f.slice(0, 5)] = L;
   Object.keys(L.m).forEach(function (ym) { lastI = Math.max(lastI, ymIdx(Number(ym))); });
 });
+/* v15.0 되살리기 — data/monthly_fix.json 에 적힌 달은 장부가 비어 있을 때(0건·없음)만 채운다. 이미 값이 있으면 손대지 않는다.
+   (2026.11.28 밤 빈 응답으로 0이 된 2026.08 매매·2026.09 전월세 — 그 전날 수집분) */
+(function () {
+  var F = readJson(path.join(ROOT, "data", "monthly_fix.json")); if (!F || !F.r) return; var nS = 0, nR = 0;
+  Object.keys(F.r).forEach(function (code) {
+    var L = ledger[code]; if (!L) return; var ch = 0;
+    Object.keys(F.r[code]).forEach(function (ym) {
+      var f = F.r[code][ym], m = L.m[ym] || (L.m[ym] = { n: null, p: null, a84: null, a59: null, rn: null, j: null, d84: null, d59: null, final: true });
+      if (f.n > 0 && !m.n) { ["n", "p", "a84", "a59"].forEach(function (k) { m[k] = f[k] == null ? null : f[k]; }); m.final = true; if (f.raw && f.raw.p) { L.raw = L.raw || {}; L.raw[ym] = L.raw[ym] || {}; if (!(L.raw[ym].p || []).length) L.raw[ym].p = f.raw.p; } nS++; ch = 1; }
+      if (f.rn > 0 && !m.rn) { ["rn", "j", "d84", "d59"].forEach(function (k) { m[k] = f[k] == null ? null : f[k]; }); nR++; ch = 1; }
+    });
+    if (ch) fs.writeFileSync(path.join(MO_DIR, code + ".json"), JSON.stringify(L));
+  });
+  if (nS || nR) console.log("월별 장부 되살림 — 매매 " + nS + "칸 · 전월세 " + nR + "칸 (" + (F.why || "") + ")");
+})();
 lastI = Math.min(lastI, nowI);
 var M = lastI - m0i + 1, added = lastI - baseLast;
 if (added <= 0) { console.log("장부에 저장본 뒤 달이 없습니다 (저장본 " + idxYm(baseLast) + "까지)."); }

@@ -3,14 +3,20 @@ name: 지금 시장 데이터 갱신
 # 매일 01:37 KST (= 전날 16:37 UTC) 전체 수집.
 # v13.7: 정각(18:00·06:00 UTC) 예약은 GitHub 쪽 대기가 길어 실제로는 4~8시간 늦게 돌았다(커밋 시각 기준). 정각을 피하고 조금 앞당긴다.
 # v9.37: 14:13 KST (= 05:13 UTC) 에 한 번 더 — 이때는 청약(청약홈)만 새로 받는다(그날 올라온 모집공고 반영 · 다른 수집은 건너뜀).
+# v15.0: 예약이 밀리거나 빠지는 날이 있어 새벽에 두 번 더 건다. 그날 전체 수집이 이미 끝났으면(gate) 바로 끝난다 — 두 번 받지 않는다. 자동 작업만 빠졌거나 절반 넘게 실패했으면(구독 한도 등) 그것만 돈다.
+#        수집이 끝나면 이어서 auto 작업이 돈다: 오늘의 시장 정리 · 글 쓰기 · 브리핑 · 숫자 검사까지(scripts/auto_run.js).
+# v15.1: 자동 작업의 글과 조사는 API 요금이 아니라 내 Claude 구독으로 한다 — Secrets 에 CLAUDE_CODE_OAUTH_TOKEN 하나가 필요하다(내 PC 에서 claude setup-token). 없으면 숫자 정리만 올라간다.
+#        오후 2시 13분 실행은 청약(목요일은 주간 지수까지)을 받은 뒤 새 소식과 '오늘의 시장'만 새로 고친다.
 on:
   schedule:
     - cron: "37 16 * * *"
+    - cron: "11 19 * * *"
+    - cron: "41 21 * * *"
     - cron: "13 5 * * *"
   workflow_dispatch:        # Actions 탭에서 [Run workflow]로 바로 돌릴 수 있습니다
     inputs:
       only:                 # v9.44 비우면 전체 수집. "supply,index" 처럼 적으면 daily_build 의 그 단계만 돌리고(실거래·금리·학교는 건너뜀) 나머지는 전날 것 유지
-        description: "일부만 (예: supply,index 또는 subs · 대장 실거래만 받으려면 lead). 비우면 전체"
+        description: "일부만 (예: supply,index 또는 subs · 대장 실거래만 lead · 자동 작업만 다시 auto · 새 소식만 pm). 비우면 전체"
         required: false
         default: ""
       lead_months:          # v13.2 only=lead 일 때만 쓴다 — 지역마다 이번 실행에서 과거로 거슬러 받을 개월 수
@@ -31,7 +37,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  gate:                    # v15.0 오늘 무엇이 끝났는지 보고 남은 것만 돌린다
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.g.outputs.run }}      # 자료 수집을 돌릴지
+      auto: ${{ steps.g.outputs.auto }}    # 자동 작업을 돌릴지
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: g
+        env:
+          EV: ${{ github.event_name }}
+          SC: ${{ github.event.schedule }}
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          R=true; A=false
+          if [ "$EV" = "schedule" ]; then
+            if [ "$SC" != "13 5 * * *" ]; then
+              R=$(python3 -c "
+          import json,datetime as d
+          k=d.timezone(d.timedelta(hours=9)); t=d.datetime.now(k).date()
+          b=json.load(open('brief_data.json')).get('builtAt','2000-01-01T00:00:00Z').replace('Z','+00:00')
+          print('false' if d.datetime.fromisoformat(b).astimezone(k).date()==t else 'true')" 2>/dev/null || echo true)
+              A=$(python3 -c "
+          import json,datetime as d
+          t=str(d.datetime.now(d.timezone(d.timedelta(hours=9))).date())
+          a=json.load(open('data/daily/auto.json'))
+          s=a.get('steps') or []; bad=sum(1 for x in s if x.get('st')=='bad')
+          print('false' if a.get('day')==t and s and bad*2<=len(s) else 'true')" 2>/dev/null || echo true)
+            else
+              A=pm      # 오후: 청약 수집 뒤 새 소식 · 오늘의 시장만
+            fi
+          else
+            if [ "$ONLY" = "auto" ] || [ "$ONLY" = "pm" ]; then R=false; fi
+            [ "$ONLY" = "pm" ] && A=pm
+            if [ -z "$ONLY" ] || [ "$ONLY" = "auto" ]; then A=true; fi
+          fi
+          echo "수집 $R · 자동 작업 $A"
+          echo "run=$R" >> "$GITHUB_OUTPUT"; echo "auto=$A" >> "$GITHUB_OUTPUT"
   build:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -100,6 +148,44 @@ jobs:
           if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
           git commit -m "brief: $(date -u -d '+9 hours' '+%Y-%m-%d %H:%M') KST 자동 갱신"
           # 수집하는 5~15분 사이에 다른 커밋(파일 업로드 등)이 올라왔으면 그 위에 얹어서 올린다
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            echo "올리기 재시도 $i"; sleep 5
+          done
+          exit 1
+  auto:                    # v15.0 매일 자동 작업 — 수집이 일부 실패해도 있는 자료로 돈다. 오후에는 새 소식 · 오늘의 시장만, 일부 수집 뒤에는 돌지 않는다
+    needs: [gate, build]
+    if: ${{ !cancelled() && needs.gate.outputs.auto != 'false' && needs.gate.outputs.auto != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      id-token: write      # 이 실행이 이 저장소 것임을 증명하는 신분증(OIDC). 키 대신 쓴다
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}      # 방금 build 가 올린 최신 자료로
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 도구 받기
+        run: |
+          npm i --no-save --no-audit --no-fund playwright-core@1.56.1 html2canvas@1.4.1 chart.js@4.4.1
+          npm i -g --no-audit --no-fund @anthropic-ai/claude-code@2.1.355
+      - name: 자동 작업 (오늘의 시장 · 글 · 브리핑 · 검사)
+        env:
+          SITE: https://track-apt.vercel.app
+          PART: ${{ needs.gate.outputs.auto }}      # true = 전부 · pm = 오후 새로 고침만
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}      # v15.1 API 요금 대신 내 Claude 구독으로(없으면 숫자 정리만 올린다)
+        run: node scripts/auto_run.js
+      - name: 결과 올리기
+        if: always()
+        run: |
+          git config user.name "trackapt-bot"
+          git config user.email "trackapt-bot@users.noreply.github.com"
+          [ -d data/daily ] && git add data/daily
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "daily: $(date -u -d '+9 hours' '+%Y-%m-%d %H:%M') KST 자동 작업"
           for i in 1 2 3; do
             git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             echo "올리기 재시도 $i"; sleep 5

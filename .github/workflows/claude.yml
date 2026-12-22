@@ -1,0 +1,34 @@
+# 내 클로드 일꾼 (v15.1) — 앱의 AI 버튼(글 · 검사 · 조사 · 인사이트 · 그림)을 API 요금 대신 내 Claude 구독으로 처리한다.
+# 앱 버튼을 누르면 서버가 이 실행을 깨운다(Vercel 환경변수 GITHUB_RUN_TOKEN). 그 토큰이 없으면 여기 [Run workflow] 를 한 번 누르면 된다.
+# Claude 에게는 웹 검색·웹 읽기만 주고, 실행 기록에는 일 이름과 걸린 시간만 남긴다(공개 저장소의 기록은 누구나 볼 수 있다).
+# 준비: Settings → Secrets and variables → Actions 에 CLAUDE_CODE_OAUTH_TOKEN (내 PC 에서 claude setup-token 으로 만든 값)
+name: 내 클로드
+on:
+  workflow_dispatch: {}
+concurrency:
+  group: claude-worker
+  cancel-in-progress: false
+permissions:
+  contents: read
+  id-token: write      # 이 실행이 이 저장소 것임을 사이트에 증명하는 신분증(OIDC)
+jobs:
+  work:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            api
+            scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Claude Code 받기
+        run: npm i -g --no-audit --no-fund @anthropic-ai/claude-code@2.1.355
+      - name: 대기 중인 일 하기
+        env:
+          SITE: https://track-apt.vercel.app
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: node scripts/claude_worker.js

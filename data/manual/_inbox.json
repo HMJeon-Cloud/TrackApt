@@ -1,7 +1,7 @@
 {
  "v": 1,
- "builtAt": "2026-12-23T05:36:25.384Z",
- "asOf": 20261223,
+ "builtAt": "2026-12-23T21:40:38.525Z",
+ "asOf": 20261224,
  "items": [
   {
    "kind": "transit",
@@ -14,7 +14,7 @@
    "official": false,
    "todo": "data/manual/transit.json 에서 'GTX-A 전 구간 연결(삼성역 무정차)' 의 status·open·note 를 확인해 주세요",
    "firstSeen": "2026-12-23",
-   "isNew": true
+   "isNew": false
   }
  ]
 }

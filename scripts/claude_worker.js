@@ -21,7 +21,7 @@ async function post(b) {
   var t0 = Date.now(), lastAt = Date.now(), did = 0, run = 0, stop = false;
   async function work(x) {
     var s = Date.now(), nm = NAME[x.body && x.body.mode] || "일"; run++; log(nm + " 시작");
-    try { var out = await AI.run(x.body); await post({ mode: "jobdone", id: x.id, out: out }); log(nm + " 끝 " + Math.round((Date.now() - s) / 1000) + "초"); }
+    try { var out = await AI.run(x.body); await post({ mode: "jobdone", id: x.id, out: out }); log(nm + " 끝 " + Math.round((Date.now() - s) / 1000) + "초" + (out && out.usage && out.usage.model ? " · " + out.usage.model : "")); }
     catch (e) { log(nm + " 안 됨 · " + (e.kind || "검사") + " " + Math.round((Date.now() - s) / 1000) + "초"); await post({ mode: "jobdone", id: x.id, error: e.message || "실패" }).catch(function () {}); }
     run--; did++; lastAt = Date.now();
   }
@@ -33,5 +33,5 @@ async function post(b) {
     }
     await nap(run || Date.now() - lastAt < 60000 ? 3000 : 6000);
   }
-  log("일꾼 끝 · 한 일 " + did + "건"); process.exit(0);
+  log("일꾼 끝 · 한 일 " + did + "건" + (did ? "" : " — 앱에서 맡긴 일이 없어 기다리다 끝냈습니다")); process.exit(0);
 })().catch(function (e) { log("멈춤: " + e.message); process.exit(1); });

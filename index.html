@@ -44,14 +44,14 @@
     y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
   })(window, document, "clarity", "script", "yi127bob6u");
 </script>
-<link rel="stylesheet" href="style.css?v=15.1">
+<link rel="stylesheet" href="style.css?v=15.3">
 </head>
 <body>
 
 <header>
   <div class="brand">
     <h1 id="brandhome" title="홈으로">Track<span class="accent">Apt</span></h1>
-    <span class="ver">v15.1</span>
+    <span class="ver">v15.3</span>
     <span class="ver" id="datainfo" style="margin-left:auto;font-size:.68rem"></span>
   </div>
   <nav id="nav" aria-label="주요 메뉴"></nav>
@@ -69,7 +69,7 @@
 </footer>
 <nav id="botnav" aria-label="아래 메뉴"></nav>
 
-<script src="cards.js?v=15.1"></script>
+<script src="cards.js?v=15.3"></script>
 <script>
 "use strict";
 
@@ -7266,12 +7266,12 @@ function tpRowsOf(d) {
 function tpNumIdx(r) { var N = /^[+\-−]?[\d,.]+\s*(%p|%|억|만|천|건|점|:1|대1|곳|세대|㎡|원|배|위|년|개월|일)?(\s|$|[·(~])/; for (var i = 1; i < r.length; i++) if (N.test(r[i] || "") && String(r[i]).length <= 16) return i; for (var j = 1; j < r.length; j++) if (/\d/.test(r[j] || "")) return j; return 1; }
 /* v9.54 순위 양식으로 옮길 때 '값' 칸 고르기 — 제목·부제가 증가/상승/변화 순이면 '변화' 열(부호 있는 %)을, 아니면 첫 숫자 열 */
 /* v9.57.2 순위 양식의 '값' 칸은 표 전체에서 한 열로 고정 — 줄마다 고르면 변화가 빈 줄(거래 10건 미만)만 평당 가격이 띠에 들어가 다른 칸의 %와 섞였다. 가장 많은 줄이 고른 열을 쓰고, 그 칸이 빈 줄은 '–' */
-function tpKeyCol(X, d) { var cnt = {}, best = -1, bn = -1; (X.rows || []).forEach(function (r) { var k = tpKeyIdx(X, d, r); cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] > bn) { bn = cnt[k]; best = k; } }); return best < 0 ? 1 : best; }
+function tpKeyCol(X, d) { if (d && d._key) return d._key; var tt = String((d || {}).title || ""), nm = /차이 작은/.test(tt) ? "차이" : /신고가 TOP/.test(tt) ? "상승" : "", ki = nm ? (X.cols || []).indexOf(nm) : -1; if (ki > 0) return ki;   /* v15.3 줄 세운 기준 열을 값으로 */ var cnt = {}, best = -1, bn = -1; (X.rows || []).forEach(function (r) { var k = tpKeyIdx(X, d, r); cnt[k] = (cnt[k] || 0) + 1; if (cnt[k] > bn) { bn = cnt[k]; best = k; } }); return best < 0 ? 1 : best; }
 function tpKeyIdx(X, d, r) { var cols = X.cols || [], want = /증가|상승|변화|오른|내린|늘어|줄어|움직/.test(String(d.title || "") + String(d.sub || "")); if (want) { for (var i = 1; i < r.length; i++) if (/변화|증감|상승|하락|차이|률|비율/.test(cols[i] || "") && /\d/.test(r[i] || "")) return i; for (var j = 1; j < r.length; j++) if (/^[+\-−▲▼]/.test(String(r[j] || "").trim()) && /\d/.test(r[j] || "")) return j; } return typeof tpNumIdxOf === "function" ? tpNumIdxOf(r) : tpNumIdx(r); }
 function tpConvert(d, to) {
-  var X = tpRowsOf(d); if (!X) return d; var o = {}; ["src", "badge", "title", "sub", "foot", "_cat", "_icon", "tag", "_more", "_tot"].forEach(function (k) { if (d[k] != null) o[k] = d[k]; }); o._off = d._off || 0;
+  var X = tpRowsOf(d); if (!X) return d; var o = {}; ["src", "badge", "title", "sub", "foot", "_cat", "_icon", "tag", "_more", "_tot", "_key"].forEach(function (k) { if (d[k] != null) o[k] = d[k]; }); o._off = d._off || 0;
   if (to === "rankGrid") { var kc = tpKeyCol(X, d); o.items = X.rows.map(function (r) { return [r[0], String(r[kc] || "").trim() || "–", r.filter(function (_, i) { return i && i !== kc && String(r[i] || "").trim(); }).join(" · ")]; }); }
-  else if (to === "listArrow") o.rows = X.rows.map(function (r) { var k = tpNumIdx(r); return [r[0], r[k] || "", r.filter(function (_, i) { return i && i !== k; }).join(" · ")]; });
+  else if (to === "listArrow") o.rows = X.rows.map(function (r) { var k = d._key || tpNumIdx(r); return [r[0], r[k] || "", r.filter(function (_, i) { return i && i !== k; }).join(" · ")]; });
   else if (to === "issue") { o.body = d.sub ? [d.sub] : []; o.cols = X.cols.join(" | "); o.rows = X.rows; o.relHd = "핵심 숫자"; }
   else { o.cols = (X.cols.length ? X.cols : X.rows[0].map(function (_, i) { return i ? "값" + i : "항목"; })).join(" | "); o.rows = X.rows; }
   /* v9.55 표로 바꿀 때 한 칸이 너무 길면(대책 요점 전부 등) 170자에서 끊는다 — 표 한 줄이 카드를 넘기지 않게. 원문은 본래 양식에서 그대로 */
@@ -7318,7 +7318,7 @@ TPR.pyeongTop = { nm: "평당가 TOP 거래", grp: "실거래", opts: ["scope"],
     var L = all.filter(function (t) { var key = t.apt + t.amount + t.d; if (!t.amount || !t.area || seen[key]) return false; seen[key] = 1; return true; })
       .map(function (t) { t.py = cdPy(t.amount, t.area); return t; }).sort(function (a, b) { return b.py - a.py; }); if (!L.length) return [];
     var over = L.filter(function (t) { return t.py >= 10000; }).length;
-    var base = { _cat: "deal", src: cdBasisCh() + " · 지역별 최고가 거래 기준", title: tprScopeNm(o.scope) + " 평당가 가장 비싼 거래", sub: "평당(3.3㎡) 1억 넘는 거래 " + over + "건 · 높은 순", badge: "아파트실거래", cols: "단지 | 지역·전용 | 거래가 | 평당", foot: "평당 = 거래가 ÷ 전용면적 × 3.3058 · 지역별 최고가 거래만 모은 것" };
+    var base = { _cat: "deal", src: cdBasisCh() + " · 지역별 최고가 거래 기준", title: tprScopeNm(o.scope) + " 평당가 가장 비싼 거래", sub: "평당(3.3㎡) 1억 넘는 거래 " + over + "건 · 높은 순", badge: "아파트실거래", cols: "단지 | 지역·전용 | 거래가 | 평당", _key: 3, foot: "평당 = 거래가 ÷ 전용면적 × 3.3058 · 지역별 최고가 거래만 모은 것" };
     if (tid === "rankGrid") return tprItems(base, L.map(function (t) { return [t.apt, cdEok(Math.round(t.py)), tprGu(t.k) + " " + tyNm(t.area) + "㎡ " + cdEok(t.amount)]; }), 12);
     return tprPaged(base, L.map(function (t) { return [t.apt, tprGu(t.k) + " " + tyNm(t.area) + "㎡", cdEok(t.amount), cdEok(Math.round(t.py))]; }), 14); } };
 function cdMove(codes) {
@@ -14370,12 +14370,23 @@ var RX_H = {
   fxDD: function (d, R) { return { k: "과거 낙폭과 회복", t: "서울이 가장 크게 빠졌을 때 *" + R[0][1] + "*", s: "2010년 이후 · 회복 기간은 10% 넘게 빠진 뒤 고점을 되찾기까지의 보통값" }; }
 };
 function rxNew(R, k, lb) { var m = String((R[0] || [])[1] || "").match(/전국 (?:약 )?([\d,]+)\s*건/); return m ? { k: k, t: lb + " *" + m[1] + "건*", s: "전국 아파트 매매 · 국토부 실거래 신고 기준" } : null; }
+/* v15.3 머리판 문장은 그 주제의 기본 양식(열 순서)을 보고 쓴다. 다른 양식으로 바꾸면 열 위치가 달라져 undefined 나 엉뚱한 칸이 들어갔다
+   → 기본 양식으로 만든 줄에서 문장을 뽑아, 어떤 양식이든 같은 제목이 나온다 */
+var RXS = { key: "", d: null };
+function rxHeadSrc(d, id, R) {
+  var T = TPR[id], base = T && T.tpls && T.tpls[0]; if (!RX_H[id] || !base || TP.id === base && (d._tpl || base) === base || typeof T.build !== "function" || TP.r !== id || d._user) return { d: d, R: R };
+  var o = Object.assign({}, TP.o, { per: T.per || TP.o.per }), key = id + JSON.stringify(o) + "|" + String(d.src || "") + (d._tot || d._rt || "");
+  if (RXS.key !== key) { var L = null; try { L = T.build(o, base); } catch (e) {} RXS = { key: key, d: (L || []).filter(function (x) { return !x._meta; })[0] || null }; }
+  if (!RXS.d) return { d: d, R: R }; return { d: RXS.d, R: tpRows(RXS.d.rows || RXS.d.items || []).filter(function (r) { return r.join("").trim(); }) };
+}
+/* 빈 칸이 섞인 문장은 쓰지 않는다 → 규칙으로 만든 제목으로 대신 */
+function rxHeadOk(H) { var bad = /undefined|NaN|\[object|Infinity|\bnull\b|\*\s*\*/; if (!H || !H.t || bad.test(H.t + "|" + (H.k || ""))) return null; if (bad.test(H.s || "")) H.s = ""; return H; }
 function rxHead(d, id) {
   if (d._H) return d._H;
   var R = tpRows(d.rows || d.items || []).filter(function (r) { return r.join("").trim(); }), P = TP.pages || [], pi = P.indexOf(d), first = P.filter(function (x) { return !x._meta; })[0], H = null, sc = ""; try { sc = tprScopeNm(TP.o.scope); } catch (e) {}
   var ttl = rxPlain(d.title), same = pi > 0 && first && first !== d && rxPlain(first.title) === ttl;
   if (same) { var cnt = P.filter(function (x) { return rxPlain(x.title) === ttl; }), ix = cnt.indexOf(d); return { k: ttl, t: ttl + " *" + (ix + 1) + "/" + cnt.length + "*", s: "", small: 1 }; }
-  if (!d._user && d === first || pi < 0) { try { H = RX_H[id] ? RX_H[id](d, R, sc) : null; } catch (e) { H = null; } }
+  if (!d._user && d === first || pi < 0) { try { var hs = rxHeadSrc(d, id, R); H = RX_H[id] ? rxHeadOk(RX_H[id](hs.d, hs.R, sc)) : null; } catch (e) { H = null; } }
   var cols = tpRows(d.cols || "")[0] || [];
   if (!H && cols.join() === "주제,핵심 숫자" && R.length) { var U = rxUniq(R), a = String(U[0][1]), cut = a.split(" · ")[0]; if (cut.length < 10 && a.split(" · ")[1]) cut = a.split(" · ").slice(0, 2).join(" · "); H = { k: ttl.replace(/ 한 장 요약$/, "").replace(/^(금일|금주|금월) /, ""), t: cut.replace(/([+\-−]?\d[\d,.]*\s?(?:억|만|건|%p|%|곳|배|점|호|:1|개월|명))/, "*$1*"), s: rxQ(U[0][0]) }; H.t = H.t.replace(/(\d)\s+(건|곳)/g, "$1$2"); d._qa = U.length > 3 ? U.slice(1) : U; }
   if (!H) { var L = rxPlain(d.lead), m = L.match(/중 (?:1위는|가장 [가-힣]+ 곳은)\s+(.+?),\s*(.+)$/); H = m ? { k: ttl, t: m[1] + " *" + m[2] + "*", s: rxPlain(d.sub) } : { k: rxPlain(d.badge || "").replace(/\s*\d+\/\d+$/, "") || (TP_CAT[d._cat] || ["부동산"])[0], t: ttl, s: L && L.length <= 60 ? L : rxPlain(d.sub) }; }

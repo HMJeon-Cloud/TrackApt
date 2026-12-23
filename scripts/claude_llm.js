@@ -87,7 +87,7 @@ async function call(model, body) {
     }
   } catch (e) { STAT.bad++; throw e; } finally { STAT.calls++; STAT.sec += (Date.now() - t0) / 1000; leave(); }
   /* 실제로 답한 모델 — 가장 많이 쓴 것(붐비면 대신 쓴 모델이 적힌다) */
-  var MU = res.modelUsage || {}, used0 = Object.keys(MU).sort(function (a, b) { return (MU[b].outputTokens || 0) - (MU[a].outputTokens || 0); })[0]; if (used0) md = used0; STAT.models[md] = (STAT.models[md] || 0) + 1;
+  var MU = res.modelUsage || {}, used0 = Object.keys(MU).sort(function (a, b) { return (MU[b].outputTokens || 0) - (MU[a].outputTokens || 0); })[0]; if (MU[md]) used0 = md; if (used0) md = used0;   /* 웹 읽기 도구가 안에서 쓰는 작은 모델은 세지 않는다 */ STAT.models[md] = (STAT.models[md] || 0) + 1;
   var text = String(res.result || ""), E = evidence(r.ev), content = [], used = {}; STAT.web += E.n;
   /* 검색 사이에 적은 글까지 모으면 답이 두 번 들어간다 → 마지막 답만 쓰되, 태그가 앞 글에만 있으면 전체를 본다 */
   if (!/<\w+>/.test(text)) { var allT = r.ev.filter(function (e) { return e.type === "assistant" && !e.parent_tool_use_id; }).map(function (e) { return txtOf((e.message || {}).content); }).join("\n"); if (/<json>|<insta>|<svg/i.test(allT)) text = allT; }

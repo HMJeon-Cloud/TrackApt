@@ -63,5 +63,15 @@
       "maxDuration": 60
     }
   },
-  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- index.html cards.js style.css api vercel.json .vercelignore sw.js manifest.webmanifest data/manual"
+  "ignoreCommand": "git diff --quiet HEAD^ HEAD -- index.html cards.js style.css api vercel.json .vercelignore sw.js manifest.webmanifest data/manual",
+  "crons": [
+    {
+      "path": "/api/owner?cron=am",
+      "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/owner?cron=pm",
+      "schedule": "0 6 * * *"
+    }
+  ]
 }

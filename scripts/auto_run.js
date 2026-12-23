@@ -5,6 +5,7 @@
    남기는 것
      data/daily/market.json       오늘의 시장(공개) — 숫자는 규칙 계산, 이슈 풀이만 Claude
      data/daily/market_hist.json  지난 정리 60일
+     data/daily/auto_facts.json   v16.0 손으로 고치던 자료(정책 · 정책대출 · 일정 · 교통 · 속사정)를 대신 살핀 결과 — scripts/auto_facts.js
      data/daily/auto.json         자동 작업 기록(단계별 됨/안 됨 — 비용·글 내용은 넣지 않는다)
      나머지(글·브리핑·검사 결과)는 주인 보관함(Upstash)에만 들어간다.
 
@@ -13,10 +14,10 @@
    보관함: Actions 가 스스로 받는 신분증(OIDC)을 /api/owner 에 보내 50분짜리 표를 받아 쓴다(api/_auth.js).
        표나 Claude 로그인이 없으면(AUTO_AI=off · 아직 배포 전 등) Claude 단계는 건너뛰고 숫자 정리만 올린다.
    준비: npm i --no-save playwright-core html2canvas@1.4.1 chart.js@4.4.1  ·  크롬은 Actions 기본 설치본을 쓴다.
-   환경변수: SITE · CLAUDE_CODE_OAUTH_TOKEN · AUTO_MAX_CALLS(하루 Claude 호출 한도, 기본 30) · CHROME(크롬 경로) · DRY=1(파일만 쓰고 AI 안 부름)
+   환경변수: SITE · CLAUDE_CODE_OAUTH_TOKEN · AUTO_MAX_CALLS(하루 Claude 호출 한도, 기본 45) · CHROME(크롬 경로) · DRY=1(파일만 쓰고 AI 안 부름)
              PART=pm(오후 실행 — 새 소식과 '오늘의 시장'만 새로 고침. 아침에 만든 글·검사는 그대로) */
 var PM = process.env.PART === "pm";
-var LLM = require("./claude_llm"), AI = require("../api/ai.js");
+var LLM = require("./claude_llm"), AI = require("../api/ai.js"), FACTS = require("./auto_facts");
 var fs = require("fs"), path = require("path"), http = require("http");
 var ROOT = process.env.TA_ROOT || path.join(__dirname, ".."), SITE = (process.env.SITE || "https://track-apt.vercel.app").replace(/\/$/, ""), OUT = path.join(ROOT, "data", "daily");
 var TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".png": "image/png", ".webmanifest": "application/manifest+json" };
@@ -28,7 +29,7 @@ function log() { console.log.apply(console, ["[" + new Date(Date.now() + 9 * 360
 var TOK = "", TOK_AT = 0;
 async function getToken() { if (!TOK || Date.now() - TOK_AT > 35 * 60000) { TOK = await LLM.siteToken(SITE); TOK_AT = Date.now(); } return TOK; }
 /* ── AI 요청은 이 컴퓨터의 Claude Code 로 ── */
-var AI_N = 0, AI_MAX = Number(process.env.AUTO_MAX_CALLS || 30);
+var AI_N = 0, AI_MAX = Number(process.env.AUTO_MAX_CALLS || 45);
 async function runAi(b) {
   if (++AI_N > AI_MAX) return [429, { ok: false, error: "오늘 자동 작업 한도(" + AI_MAX + "번)에 닿았습니다" }];
   try { return [200, await AI.run(b)]; } catch (e) { return [502, { ok: false, error: String(e && e.message || e).slice(0, 300) }]; }
@@ -66,6 +67,8 @@ async function openBrowser() {
   fs.mkdirSync(OUT, { recursive: true });
   var day = kstKey(), token = null, why = "", REC = { v: 1, day: day, at: new Date().toISOString(), ok: false, steps: [], run: process.env.GITHUB_RUN_ID || "" };
   if (process.env.DRY) why = "시험 실행"; else if (!LLM.install()) { why = "내 클로드 연결 필요 — GitHub Secrets 에 CLAUDE_CODE_OAUTH_TOKEN 이 없습니다"; log("Claude 단계는 건너뜁니다 — " + why); } else try { token = await getToken(); log("자동 작업 표 받음 · 내 클로드로 일합니다"); } catch (e) { why = e.message; log("Claude 단계는 건너뜁니다 — " + why); }
+  /* v16.0 앱을 띄우기 전에 자료부터 — 아래 단계(시장 정리 · 판단 · 글)가 새로 확인한 정책과 속사정을 읽고 쓰게 */
+  var FR = null; if (token && (!PM || !fs.existsSync(path.join(OUT, "auto_facts.json")))) { try { FR = await FACTS.run({ root: ROOT, day: day, log: log, ai: async function (b) { var A = await runAi(b); if (A[0] !== 200) throw new Error((A[1] || {}).error || "실패"); return A[1]; } }); delete FR.debug; } catch (e) { FR = { st: "bad", msg: String(e.message || e).slice(0, 140), sec: 0 }; } log("자료 살피기 " + FR.st + " " + FR.sec + "초 " + FR.msg); }
   var srv = await serve(token), port = srv.address().port, br = null, M = null, LOG = null, note = "";
   try {
     br = await openBrowser(); var ctx = await br.newContext({ viewport: { width: 1440, height: 1200 }, deviceScaleFactor: 1, locale: "ko-KR", timezoneId: "Asia/Seoul" }), pg = await ctx.newPage(), jserr = [];
@@ -77,9 +80,9 @@ async function openBrowser() {
     await pg.addInitScript(function (t) { try { localStorage.setItem("trackapt_owner_v1", t || "none"); } catch (e) {} }, token);
     await pg.goto("http://127.0.0.1:" + port + "/#today", { waitUntil: "domcontentloaded", timeout: 60000 });
     await pg.waitForFunction(function () { return typeof autoRun === "function" && typeof mrBuild === "function" && document.getElementById("tab-today"); }, null, { timeout: 60000 });
-    await pg.evaluate(function () { try { OWNER = true; } catch (e) {} });
+    await pg.evaluate(function (fr) { try { OWNER = true; if (fr) AU.fresh = fr; } catch (e) {} }, FR);
     if (token) {
-      LOG = await Promise.race([pg.evaluate(function (pm) { return pm ? autoRun("pm", ["news", "market"]) : autoRun("auto"); }, PM), new Promise(function (ok, no) { setTimeout(function () { no(new Error("40분 안에 끝나지 않아 멈춤")); }, 40 * 60000); })]).catch(function (e) { note = e.message; return null; });
+      LOG = await Promise.race([pg.evaluate(function (pm) { return pm ? autoRun("pm", ["news", "market"]) : autoRun("auto"); }, PM), new Promise(function (ok, no) { setTimeout(function () { no(new Error("55분 안에 끝나지 않아 멈춤")); }, 55 * 60000); })]).catch(function (e) { note = e.message; return null; });
       if (!LOG) LOG = await pg.evaluate(function () { return AU.log; }).catch(function () { return null; });
       M = await pg.evaluate(function () { return AU.market || null; });
       await pg.waitForTimeout(4000);                                             /* 보관함 저장(1.5초 뒤 한 번) */
@@ -100,7 +103,7 @@ async function openBrowser() {
     H.days = [{ day: M.day, t: M.head.t, s: M.head.s, nums: M.nums, is: ((M.ai || {}).issues || []).map(function (x) { return x.title; }) }].concat((H.days || []).filter(function (d) { return d.day !== M.day; })).slice(0, 60);
     fs.writeFileSync(HP, JSON.stringify(H)); log("오늘의 시장: " + M.head.t + " · 이슈 " + ((M.ai || {}).issues || []).length + "건");
   } else log("오늘의 시장을 만들지 못했습니다" + (note ? " — " + note : ""));
-  REC.steps = LOG && LOG.steps ? LOG.steps.map(function (s) { return { k: s.k, st: s.st, sec: s.sec || 0, msg: s.st === "ok" ? "" : s.msg }; }) : []; REC.via = "my"; if (PM) REC.pm = true; REC.claude = { ready: LLM.ready(), calls: LLM.stat.calls, bad: LLM.stat.bad, min: Math.round(LLM.stat.sec / 6) / 10, web: LLM.stat.web, models: LLM.stat.models }; REC.ok = REC.steps.length > 0 && REC.steps.every(function (s) { return s.st !== "bad" && s.st !== "run"; }); REC.market = !!M; REC.note = [why, note].filter(Boolean).join(" · ").slice(0, 200);
+  REC.steps = LOG && LOG.steps ? LOG.steps.map(function (s) { return { k: s.k, st: s.st, sec: s.sec || 0, msg: s.st === "ok" && s.k !== "fresh" && s.k !== "ext" ? "" : s.msg }; }) : []; if (FR && !REC.steps.some(function (s) { return s.k === "fresh"; })) REC.steps.unshift({ k: "fresh", st: FR.st, sec: FR.sec, msg: FR.msg }); REC.via = "my"; if (PM) REC.pm = true; REC.claude = { ready: LLM.ready(), calls: LLM.stat.calls, bad: LLM.stat.bad, min: Math.round(LLM.stat.sec / 6) / 10, web: LLM.stat.web, models: LLM.stat.models }; REC.ok = REC.steps.length > 0 && REC.steps.every(function (s) { return s.st !== "bad" && s.st !== "run"; }); REC.market = !!M; REC.note = [why, note].filter(Boolean).join(" · ").slice(0, 200);
   fs.writeFileSync(path.join(OUT, "auto.json"), JSON.stringify(REC));
   log("끝 — " + (REC.steps.length ? REC.steps.map(function (s) { return s.k + ":" + s.st; }).join(" ") : "Claude 단계 없음") + (REC.saved === false ? " · 보관함 저장 안 됨" : ""));
   process.exit(M ? 0 : 1);

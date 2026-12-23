@@ -470,7 +470,47 @@ async function cDraw(b) {
   if (svg.length > 400000) throw new Error("그림이 너무 큽니다 — 다시 눌러 주세요");
   return { ok: true, svg, w, h, model: r.model };
 }
-const MODES = { caption: async (x) => Object.assign({ ok: true }, await caption(x)), verify: cVerify, weekly: cWeekly, today: cToday, research: cResearch, valexplain: cValExplain, subsread: cSubsRead, gather: cGather, mix: cMix, daily: cDaily, market: cMarket, extract: cExtract, plan: cPlan, fill: cFill, insight: cInsight, read: cRead, draw: cDraw };
+/* ══ v16.0 손으로 관리하던 자료 대신 살피기 — 정책 · 정책대출 · 일정 · 교통 · 속사정. scripts/auto_facts.js 가 매일 아침 부른다 ══
+   ① fresh: 웹에서 찾아 적기(숫자·날짜는 인용문에 있는 것만, 주소는 도구가 돌려준 것만)
+   ② freshcheck: 다른 대화에서 원문을 다시 열어 하나씩 맞는지 확인. 두 번 다 통과한 것만 앱에 들어간다 */
+const FRESH = {
+  policy: { nm: "부동산 정책", n: 6, q: "최근 14일 안에 정부(국토교통부·금융위원회·기획재정부·국세청·서울시)나 국회가 '확정'해 발표했거나 시행이 시작된 부동산 정책 — 규제지역·토지거래허가·대출 규제·세금·공급·임대차·정책대출. 검토·전망·건의·계류 중인 법안·시장 분석 기사는 제외", item: '{"title":"정책 이름(28자 이내)","date":"발표일 YYYY-MM-DD","effective":"시행일 YYYY-MM-DD(모르면 빈칸)","tag":"규제|공급|세제|대출|금융","points":["바뀌는 내용 2~4줄(숫자·날짜 원문 그대로)"],"who":["누구에게 어떤 뜻인지 1~2줄(권유 금지)"],"src":"발표 기관 또는 매체","url":"원문 주소","url2":"다른 매체 주소(있으면)"}' },
+  loans: { nm: "정책대출 금리·조건", n: 6, q: "[지금 앱에 있는 것]의 상품마다 '오늘 신규 신청에 적용되는' 금리 범위와 최근 바뀐 조건. 주택도시기금(nhuf.molit.go.kr)·한국주택금융공사(hf.go.kr)·국토교통부 발표를 먼저 본다. 상품 이름은 앱에 적힌 이름 그대로. 확인한 상품만 적는다", item: '{"name":"상품 이름(앱에 적힌 그대로)","rate":"최저~최고(예: 2.85~4.15)","since":"그 금리가 적용된 날 YYYY-MM-DD(모르면 빈칸)","change":"앱과 다른 점 한 줄(같으면 빈칸)","src":"기관 또는 매체","url":"원문 주소","url2":""}' },
+  calendar: { nm: "앞으로 일정", n: 6, q: "오늘부터 120일 안에 날짜가 정해진 부동산 관련 일정 — 한국은행 금통위, 정부 통계·공시가격 발표, 정책 시행일·종료일, 세금 신고·납부, 정책대출 변경일. 날짜(일)까지 공식적으로 정해진 것만. 개별 단지 청약은 제외", item: '{"date":"YYYY-MM-DD","kind":"금리|통계|정책|세금","title":"일정 이름(30자 이내)","note":"한 줄 설명","src":"기관 또는 매체","url":"원문 주소","url2":""}' },
+  transit: { nm: "교통 노선 진행", n: 7, q: "[지금 앱에 있는 것]의 노선마다 최근 60일 안에 상태(계획·착공예정·공사중·개통)나 개통 목표가 '공식적으로' 바뀌었는지. 노선 이름은 앱에 적힌 이름 그대로. 바뀐 노선만 적고, 정치 공방·주장·전망 기사는 제외", item: '{"name":"노선 이름(앱에 적힌 그대로)","status":"계획|착공예정|공사중|개통","open":"개통 목표 YYYY-MM(달을 모르면 YYYY-00 · 미정이면 빈칸)","note":"바뀐 내용 한 줄(40자 이내, 발표 날짜 포함)","date":"발표일 YYYY-MM-DD","src":"기관 또는 매체","url":"원문 주소","url2":""}' },
+  context: { nm: "시장 속사정", n: 8, q: "최근 14일 안에 보도된 서울·수도권 아파트 시장의 배경 — 매물 수, 거래 신고 건수, 실거래가지수, 매수심리(수급지수·소비심리지수), 전세 물건, 가계대출·주담대 금리, 입주 물량, 경매, 그리고 전문가·기관의 상승 근거와 하락 근거. 공식 통계와 이름 있는 기관·전문가만. 앱에 이미 있는 것과 같은 내용이면 더 새로운 숫자일 때만", item: '{"kind":"fact|rule|bull|bear","title":"핵심 한 줄(숫자 포함, 60자 이내)","body":"왜 중요한지 1~2문장","tags":["volume|price|buy|move|gap|subs|sell|rent|rate 중 1~3개"],"until":"규칙이 끝나는 날 YYYY-MM-DD(있으면)","date":"보도일 YYYY-MM-DD","src":"매체 또는 기관","url":"원문 주소","url2":""}' }
+};
+const OFFICIAL = /(^|\.)(go\.kr|korea\.kr|bok\.or\.kr|reb\.or\.kr|hf\.go\.kr|hug\.or\.kr|khug\.or\.kr|kr\.or\.kr|fss\.or\.kr|assembly\.go\.kr|lh\.or\.kr|kostat\.go\.kr|krihs\.re\.kr|applyhome\.co\.kr)$/;
+const hostOf = (u) => { try { return new URL(u).hostname.replace(/^(www|m|n)\./, ""); } catch (e) { return ""; } };
+const day10 = (v) => { const m = /(20\d\d)\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/.exec(String(v || "")); return m ? m[1] + "-" + ("0" + m[2]).slice(-2) + "-" + ("0" + m[3]).slice(-2) : ""; };
+async function cFresh(b) {
+  const P = FRESH[b.part]; if (!P) throw new Error("part 는 " + Object.keys(FRESH).join(" · "));
+  const known = String(b.known || "").slice(0, 9000), hints = String(b.hints || "").slice(0, 2500);
+  const sys = "너는 부동산 데이터 서비스의 자료 담당자다. 사람이 손으로 고치던 자료를 대신 최신으로 유지한다. 틀린 자료가 들어가는 것보다 비워 두는 것이 낫다. 웹에서 직접 확인한 것만 적고, 숫자·날짜는 원문 그대로 쓴다. 검색 요약만 보고 적지 말고 가능하면 원문을 연다. 확실하지 않으면 그 줄을 뺀다. src 는 기관·매체 이름 하나만. 한국어. 문체는 앱에 있는 것처럼 짧은 명사형(예: '월세 세액공제 한도 연 1,000만 → 1,400만 원') — 존댓말·'~합니다'를 쓰지 않는다. 한 줄 45자 안팎. note 는 '무엇이 바뀌었나'만 40자 이내(조사 과정·접속 문제는 적지 않는다). 투자 권유·매수/매도 추천·단정 금지. 이모지 금지.";
+  const user = "[오늘] " + String(b.today || "") + "\n[맡은 자료] " + P.nm + " — " + P.q + "\n\n[지금 앱에 있는 것]\n" + (known || "(없음)") + (hints ? "\n\n[수집기가 모은 관련 기사 — 이것부터 확인]\n" + hints : "") +
+    "\n\n웹 검색은 " + P.n + "번 안에. 답은 <json>{\"items\":[" + P.item + "],\"same\":[\"확인해 보니 앱과 같은 것의 이름(있으면)\"],\"hints\":[{\"t\":\"위 관련 기사 제목\",\"v\":\"반영함|이미 반영됨|해당 없음\",\"why\":\"한 줄\"}],\"note\":\"살펴본 결과 한 줄\"}</json> 하나만. 새로 넣을 것이 없으면 items 는 빈 배열. items 는 10개까지, 중요한 순서.";
+  const { J, r } = await claudeJSON({ system: sys, content: user, web: P.n, max: 6000, shape: '{"items":[' + P.item + '],"same":[""],"hints":[{"t":"","v":"","why":""}],"note":""}' }, P.nm);
+  const bad = numOk(r.cites.join("\n") + "\n" + known + "\n" + hints), dropped = [], items = [], str = (v, n) => String(v == null ? "" : v).replace(/\s+/g, " ").trim().slice(0, n), arr = (v, n, m) => (Array.isArray(v) ? v : []).map((x) => str(x, m || 140)).filter((x) => x && !UNSURE.test(x)).slice(0, n);
+  (Array.isArray(J.items) ? J.items : []).slice(0, 12).forEach((x) => {
+    const it = { title: str(x.title, 90), name: str(x.name, 40), date: day10(x.date), effective: day10(x.effective), since: day10(x.since), until: day10(x.until), tag: str(x.tag, 6), kind: str(x.kind, 8), rate: str(x.rate, 20), change: str(x.change, 120), status: str(x.status, 8), open: (/^20\d\d-\d\d$/.exec(str(x.open, 7)) || [""])[0], note: str(x.note, 120), body: str(x.body, 260), points: arr(x.points, 4), who: arr(x.who, 3), tags: arr(x.tags, 3, 10), src: srcNm(x.src), url: r.urlOk(x.url), url2: r.urlOk(x.url2) };
+    const text = [it.title, it.change, it.note, it.body, it.rate.replace("~", " ")].concat(it.points).join(" "), z = bad(text), nm = it.title || it.name;
+    if (!nm || UNSURE.test(text)) return;
+    if (z.length) { dropped.push(nm.slice(0, 50) + " [인용 없음: " + z.join(", ") + "]"); return; }
+    if (!it.url) { dropped.push(nm.slice(0, 50) + " [주소 없음]"); return; }
+    if (it.url2 && hostOf(it.url2) === hostOf(it.url)) it.url2 = "";
+    it.official = OFFICIAL.test(hostOf(it.url)) || OFFICIAL.test(hostOf(it.url2)); items.push(it);
+  });
+  return { ok: true, part: b.part, items, same: arr(J.same, 20, 40), hints: (Array.isArray(J.hints) ? J.hints : []).slice(0, 12).map((h) => ({ t: str(h.t, 160), v: str(h.v, 12), why: str(h.why, 80) })).filter((h) => h.t), note: str(J.note, 140), dropped, model: r.model, searches: r.searches };
+}
+async function cFreshCheck(b) {
+  const L = (b.items || []).slice(0, 24); if (!L.length) throw new Error("확인할 것이 없습니다");
+  const sys = "너는 사실 확인 담당자다. 다른 사람이 적은 문장이 원문과 맞는지 원문을 직접 열어 확인한다. 적은 사람 편을 들지 않는다. 숫자·날짜·기관·확정 여부 중 하나라도 원문과 다르면 '틀림', 원문을 못 열었거나 원문에 없으면 다른 공식 발표·주요 언론을 찾아보고 그래도 없으면 '못 찾음'이다. 한국어.";
+  const user = "[오늘] " + String(b.today || "") + "\n\n[확인할 문장]\n" + L.map((x) => x.id + ": " + String(x.text).slice(0, 700) + "\n   주소: " + [x.url, x.url2].filter(Boolean).join(" , ")).join("\n") + "\n\n주소를 하나씩 열어(WebFetch) 확인하라. 안 열리면 제목으로 검색해 다른 원문을 본다. 답은 <json>{\"r\":[{\"id\":\"번호\",\"v\":\"맞음|틀림|못 찾음\",\"why\":\"근거 한 줄(원문 표현)\"}]}</json> 하나만. 모든 번호에 답한다.";
+  const { J, r } = await claudeJSON({ system: sys, content: user, web: 8, max: 4000, shape: '{"r":[{"id":"","v":"맞음|틀림|못 찾음","why":""}]}' }, "사실 확인");
+  const out = {}; (Array.isArray(J.r) ? J.r : []).forEach((x) => { out[String(x.id)] = { ok: String(x.v).trim() === "맞음", v: String(x.v).slice(0, 6), why: String(x.why || "").slice(0, 140) }; });
+  return { ok: true, r: out, model: r.model, searches: r.searches };
+}
+const MODES = { caption: async (x) => Object.assign({ ok: true }, await caption(x)), verify: cVerify, weekly: cWeekly, today: cToday, research: cResearch, valexplain: cValExplain, subsread: cSubsRead, gather: cGather, mix: cMix, daily: cDaily, market: cMarket, extract: cExtract, plan: cPlan, fill: cFill, insight: cInsight, read: cRead, draw: cDraw, fresh: cFresh, freshcheck: cFreshCheck };
 /* 일꾼(scripts/claude_worker.js · auto_run.js)이 부르는 입구 — 성공이면 결과, 실패면 오류를 던진다 */
 async function run(b) {
   if (!MODES[b && b.mode]) throw new Error("없는 기능입니다: " + String(b && b.mode).slice(0, 20));

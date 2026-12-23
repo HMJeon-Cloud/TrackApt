@@ -32,6 +32,16 @@ async function wake() {
     return await miss(why);
   } catch (e) { return miss("GitHub 연결 실패").catch(() => ({ worker: "manual", link })); }
 }
+/* v16.0 매일 수집 깨우기 — GitHub 예약이 몇 시간씩 밀리는 날이 있어, Vercel 예약(하루 두 번 · 무료)과 '주인이 앱을 열었을 때'가 대신 깨운다.
+   이미 끝난 일이면 워크플로의 gate 가 20초 안에 그냥 끝낸다. 같은 종류는 90분에 한 번만. kind: "am"(전체 수집 + 자동 작업) · "pm"(청약 · 새 소식 · 오늘의 시장) */
+async function kick(kind) {
+  const tok = process.env.GITHUB_RUN_TOKEN || "", pm = kind === "pm"; if (!tok) return { ok: false, need: "GITHUB_RUN_TOKEN", error: "GitHub 을 깨울 토큰(GITHUB_RUN_TOKEN)이 없어 GitHub 예약 시각에만 돕니다" };
+  if (V.ready()) { const [ok] = await V.redis([["SET", P + "kick:" + (pm ? "pm" : "am"), "1", "NX", "EX", 5400]]); if (!ok) return { ok: true, already: true }; }
+  const r = await fetch("https://api.github.com/repos/" + REPO() + "/actions/workflows/brief.yml/dispatches", { method: "POST", headers: { Authorization: "Bearer " + tok, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "trackapt", "content-type": "application/json" }, body: JSON.stringify({ ref: "main", inputs: { only: pm ? "wakepm" : "wake" } }), signal: AbortSignal.timeout(12000) });
+  if (r.ok) return { ok: true, woke: true };
+  if (V.ready()) await V.redis([["DEL", P + "kick:" + (pm ? "pm" : "am")]]);
+  return { ok: false, error: r.status === 401 ? "GITHUB_RUN_TOKEN 이 틀리거나 기한이 지났습니다" : r.status === 403 ? "GITHUB_RUN_TOKEN 에 Actions 쓰기 권한이 없습니다" : "GitHub 응답 " + r.status };
+}
 async function add(b) {
   if (!V.ready()) throw new Error("보관함(Upstash) 환경변수가 없어 작업을 맡길 수 없습니다 — 데이터 운영 › 키 표를 확인하세요");
   const body = Object.assign({}, b); delete body.t; const id = Date.now().toString(36) + crypto.randomBytes(5).toString("hex"), n = await putBig(id, "b", body);
@@ -70,4 +80,4 @@ async function finish(id, out, error) {
   await V.redis([["SET", P + id + ":s", JSON.stringify(S), "EX", TTL]].concat(del)); return { ok: true };
 }
 async function bye() { await V.redis([["DEL", P + "alive"]]); return { ok: true }; }
-module.exports = { add, look, take, finish, bye };
+module.exports = { add, look, take, finish, bye, kick };

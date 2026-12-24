@@ -1,20 +1,20 @@
 {
  "v": 1,
- "builtAt": "2026-12-23T21:40:38.525Z",
- "asOf": 20261224,
+ "builtAt": "2026-12-24T21:37:59.008Z",
+ "asOf": 20261225,
  "items": [
   {
    "kind": "transit",
-   "line": "GTX-A 전 구간 연결(삼성역 무정차)",
-   "what": "개통 소식",
-   "date": "2026-12-23",
-   "title": "GTX-A, 삼성역 무정차 통과해도 손실보전금 발생…완전 개통까지 지속",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9xSVNZelBIQUpZdW44Rk1fdzhQRmoyaHdqYXEycGRVWEV0eGFpb3dhallfLVpLdzlFdHZxNzJldEFfcTAwYk9Pa3NwUWJINlk1VE9VQ1pyNFVpdlZ2aDAwUlREbHQ0N3pE?oc=5",
-   "src": "녹색경제신문",
+   "line": "신분당선 용산~신사",
+   "what": "착공 소식",
+   "date": "2026-12-24",
+   "title": "군포시민이 뽑은 올해 최고의 뉴스 ‘GTX-C 착공’…신분당선 연장 2위",
+   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tQ3JHTjJ0NFlzdi02dXhOcnZkVlV3dHd5NFlablczMXlvOFNrVkphSjk5SmxLV0RPMGEtVDFxTWZMTEdWc09BZ0VUeFBmWm00all6SDJYV29jUQ?oc=5",
+   "src": "데일리엔뉴스",
    "official": false,
-   "todo": "data/manual/transit.json 에서 'GTX-A 전 구간 연결(삼성역 무정차)' 의 status·open·note 를 확인해 주세요",
-   "firstSeen": "2026-12-23",
-   "isNew": false
+   "todo": "data/manual/transit.json 에서 '신분당선 용산~신사' 의 status·open·note 를 확인해 주세요",
+   "firstSeen": "2026-12-25",
+   "isNew": true
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "v": 1,
- "builtAt": "2026-12-24T21:37:59.008Z",
- "asOf": 20261225,
+ "builtAt": "2026-12-25T21:39:51.277Z",
+ "asOf": 20261226,
  "items": [
   {
    "kind": "transit",
@@ -14,7 +14,7 @@
    "official": false,
    "todo": "data/manual/transit.json 에서 '신분당선 용산~신사' 의 status·open·note 를 확인해 주세요",
    "firstSeen": "2026-12-25",
-   "isNew": true
+   "isNew": false
   }
  ]
 }

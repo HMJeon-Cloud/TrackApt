@@ -1,17 +1,83 @@
 {
- "builtAt": "2026-12-26T11:41:27.105Z",
+ "builtAt": "2026-12-26T20:32:17.467Z",
  "steps": [
-  "unsold 건너뜀(ONLY=subs)",
-  "index 건너뜀(ONLY=subs)",
-  "supply 건너뜀(ONLY=subs)",
-  "weekly 건너뜀(ONLY=subs)",
+  "unsold 실패: fetch failed",
+  "unsold: 이번 수집 실패 — 지난 수집분 유지(마지막 성공 2026-12-25T21:40:12.311Z)",
+  "index 실패: fetch failed",
+  "index: 이번 수집 실패 — 지난 수집분 유지(마지막 성공 2026-12-25T21:40:36.453Z)",
+  "KOSIS permits 실패: fetch failed",
+  "KOSIS starts 실패: fetch failed",
+  "KOSIS completes 실패: fetch failed",
+  "supply permits: 이번 수집 실패 → 지난 수집분 유지",
+  "supply starts: 이번 수집 실패 → 지난 수집분 유지",
+  "supply completes: 이번 수집 실패 → 지난 수집분 유지",
+  "supply OK",
+  "R-ONE 주간 이어 받기(최근 8주) · 2124행",
+  "R-ONE 주간 지수 서울 104주 ~20261221 · 자치구 25개",
+  "R-ONE 주간 지역 236개 · 최근 5주",
+  "R-ONE 전세 실패: fetch failed",
+  "weekly OK",
   "무순위 주택형 60단지",
   "당첨 가점 행 1821 → 단지 78 (경쟁률 단지와 겹침 56)",
   "경쟁률 행 1960 → 단지 173 (이름 붙은 곳 123)",
-  "분양가 비교 160단지 · 못 맞춘 곳 14 (더루나스535, 두산위브 시그니처 광양, 아크메르 동탄 99, 아크메르 동탄 95, 역곡지구 하우스토리(부천역곡지구 A-2BL) 신혼희망타운(공공분양)(본청약))",
-  "청약 공고 179건(접수 중 1 · 예정 19) · 경쟁률 80 · 분양가 있는 단지 179",
+  "분양가 비교 153단지 · 못 맞춘 곳 14 (더루나스535, 두산위브 시그니처 광양, 아크메르 동탄 99, 아크메르 동탄 95, 역곡지구 하우스토리(부천역곡지구 A-2BL) 신혼희망타운(공공분양)(본청약))",
+  "청약 공고 172건(접수 중 1 · 예정 19) · 경쟁률 80 · 분양가 있는 단지 172",
   "subs OK",
-  "rates 건너뜀(ONLY=subs)"
+  "금리 비교: 이번 주 수집분 유지(20261221)",
+  "rates OK"
+ ],
+ "roneSample": [
+  {
+   "STATBL_ID": "T244183132827305",
+   "DTACYCLE_CD": "WK",
+   "WRTTIME_IDTFR_ID": "202644",
+   "GRP_ID": null,
+   "GRP_NM": null,
+   "CLS_ID": 50224,
+   "CLS_NM": "포항시",
+   "ITM_ID": 10001,
+   "ITM_NM": "지수",
+   "DTA_VAL": 98.0506363971945,
+   "UI_NM": "지수",
+   "GRP_FULLNM": null,
+   "CLS_FULLNM": "경북>포항시",
+   "ITM_FULLNM": "지수",
+   "WRTTIME_DESC": "2026-10-26"
+  },
+  {
+   "STATBL_ID": "T244183132827305",
+   "DTACYCLE_CD": "WK",
+   "WRTTIME_IDTFR_ID": "202644",
+   "GRP_ID": null,
+   "GRP_NM": null,
+   "CLS_ID": 50073,
+   "CLS_NM": "만안구",
+   "ITM_ID": 10001,
+   "ITM_NM": "지수",
+   "DTA_VAL": 103.26898467356,
+   "UI_NM": "지수",
+   "GRP_FULLNM": null,
+   "CLS_FULLNM": "경기>경부1권>안양시>만안구",
+   "ITM_FULLNM": "지수",
+   "WRTTIME_DESC": "2026-10-26"
+  },
+  {
+   "STATBL_ID": "T244183132827305",
+   "DTACYCLE_CD": "WK",
+   "WRTTIME_IDTFR_ID": "202644",
+   "GRP_ID": null,
+   "GRP_NM": null,
+   "CLS_ID": 50238,
+   "CLS_NM": "창원시",
+   "ITM_ID": 10001,
+   "ITM_NM": "지수",
+   "DTA_VAL": 100.794165872498,
+   "UI_NM": "지수",
+   "GRP_FULLNM": null,
+   "CLS_FULLNM": "경남>창원시",
+   "ITM_FULLNM": "지수",
+   "WRTTIME_DESC": "2026-10-26"
+  }
  ],
  "subsSample": [
   {
@@ -172,5 +238,8 @@
    "TOP_SCORE": "44"
   }
  ],
- "errors": []
+ "errors": [
+  "unsold: fetch failed",
+  "index: fetch failed"
+ ]
 }

@@ -1,8 +1,21 @@
 {
  "v": 1,
- "builtAt": "2026-12-25T21:39:51.277Z",
- "asOf": 20261226,
+ "builtAt": "2026-12-26T20:31:18.536Z",
+ "asOf": 20261227,
  "items": [
+  {
+   "kind": "transit",
+   "line": "신분당선 용산~신사",
+   "what": "착공 소식",
+   "date": "2026-12-26",
+   "title": "군포시민이 꼽은 올해 10대 뉴스… GTX-C 착공·신분당선 연장 1·2위",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1vMU1QN2FoNXBmZE9iREw2Y21fMm5taURqWUdLYkdiVDVaQlo1bnVtYkRXY2JIUDhTOWZJd0xSMGtUaWgteTNnT1J4bDhXVTM5TGd6R0dCRG1DS3VROXo3RkxJMFc1Y0syeGc?oc=5",
+   "src": "천지일보",
+   "official": false,
+   "todo": "data/manual/transit.json 에서 '신분당선 용산~신사' 의 status·open·note 를 확인해 주세요",
+   "firstSeen": "2026-12-27",
+   "isNew": true
+  },
   {
    "kind": "transit",
    "line": "신분당선 용산~신사",

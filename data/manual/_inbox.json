@@ -1,8 +1,52 @@
 {
  "v": 1,
- "builtAt": "2026-12-27T21:07:22.589Z",
- "asOf": 20261228,
+ "builtAt": "2026-12-29T00:56:17.147Z",
+ "asOf": 20261229,
  "items": [
+  {
+   "kind": "loan",
+   "date": "2026-12-29",
+   "title": "주금공, 내년 1월 보금자리론 금리 동결…연 5.00~5.30%",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlcDhXRlZFRmZjYUQyRkZCSDladDMxU3ZKMFF0dUpGc0NpbG1BTVhBYzF3VnZURXE3Z2Z3SDVYV0hXdDdLVWFuRGVIQ3FZblp5eWdkYnlnOHRTXzZMemdabmpUUXJCdTBHb1VJ0gFvQVVfeXFMUHE1eDBsdVhMU0d5TEZrckZOczlIZkNQRnFqQ0xRTnktVDVwUi1XdWp4aU9EdnNacmFMbEdvZTVoRVZzbGt3aFNvNDlZVVdSQXExa3Zva1NRMlZvR1pDWFB3bWI0b25FWGJ2QW9mVlNF?oc=5",
+   "src": "한국아이닷컴",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-29",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-28",
+   "title": "주금공, 1월 보금자리론 금리 동결…우대 적용 시 최저 연 4.0%",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9YR2lYUk9YSXlOTDlHSXN1NG5tRzR3bGRRdU9oRkxTUjJkTTFRWDB5TENPYXY0a0NsNm9RMS1qOUZrYjBUdXVkd3pTR1NSRHJSaVlYM0Q0N0NCNjhYQ3R0eW02VG1SaDN40gFsQVVfeXFMTW1lU3JjWlFpUkU5QTVMcEU0WDVkMGFMQnZyang4d2haem5ja2tYWUFWSXZOZGtEandzR3JZclJKVU1xdm9JcmZsWUpQZmk4R0lVUkZUcy1tWEVLMHcxVzNCc0NRN1NXQW92Ul9L?oc=5",
+   "src": "AP신문",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-29",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-28",
+   "title": "주택금융공사, 2027년 1월 보금자리론 금리 동결",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rOGhySmZ4elFmYTlGeWFRV0trVWVVOXRVM0ZQdml5M1ktTGNUSTd0Ym9zdFZaVGxYbUJ3bXYxZnh0aDIxRms4cUw0MEpOODBILW4wNVBrcExTOXpXdWNBWHpJMHYxWGN6dF93cEdR?oc=5",
+   "src": "영남신문",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-29",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-28",
+   "title": "주택금융공사, 2027년 1월 보금자리론 금리 동결…최저 연 4.00%",
+   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9TcnF0SjYyREZHTnhSd0RHZUZfbnZ5Q1VlaTlPNjhZdlJWRkFRQURXRzBiOFZQQ05iUHZkQ3lFaTZuSmNibEh5OXFWZHVlN19vQ191NlhOQXE2aHdGWG81N3M2ZTBkNlh2?oc=5",
+   "src": "공감신문",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-29",
+   "isNew": true
+  },
   {
    "kind": "transit",
    "line": "신분당선 용산~신사",
@@ -15,17 +59,6 @@
    "todo": "data/manual/transit.json 에서 '신분당선 용산~신사' 의 status·open·note 를 확인해 주세요",
    "firstSeen": "2026-12-27",
    "isNew": false
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-25",
-   "title": "[단독] 보금자리론 채무조정 올들어 1.4만건…5년 새 4배 이상 급증",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4wbGpxMnhIbXJWcklfbXp1cUZaS1BQMXNWQWpXaHhhRVZkUVlmVGdUbXpqcks3T1pNUGljakxZZzlVeGRoUnhJMTN5YmZiTlhyc2lWQkFHSHRoZ3hLMk5RMFlkdmhPaS14?oc=5",
-   "src": "TradingView",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-28",
-   "isNew": true
   },
   {
    "kind": "transit",

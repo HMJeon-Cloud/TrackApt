@@ -1,17 +1,28 @@
 {
  "v": 1,
- "builtAt": "2026-12-29T00:56:17.147Z",
- "asOf": 20261229,
+ "builtAt": "2026-12-29T22:32:44.855Z",
+ "asOf": 20261230,
  "items": [
   {
    "kind": "loan",
    "date": "2026-12-29",
-   "title": "주금공, 내년 1월 보금자리론 금리 동결…연 5.00~5.30%",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBlcDhXRlZFRmZjYUQyRkZCSDladDMxU3ZKMFF0dUpGc0NpbG1BTVhBYzF3VnZURXE3Z2Z3SDVYV0hXdDdLVWFuRGVIQ3FZblp5eWdkYnlnOHRTXzZMemdabmpUUXJCdTBHb1VJ0gFvQVVfeXFMUHE1eDBsdVhMU0d5TEZrckZOczlIZkNQRnFqQ0xRTnktVDVwUi1XdWp4aU9EdnNacmFMbEdvZTVoRVZzbGt3aFNvNDlZVVdSQXExa3Zva1NRMlZvR1pDWFB3bWI0b25FWGJ2QW9mVlNF?oc=5",
-   "src": "한국아이닷컴",
+   "title": "주택금융공사, 2027년 1월 보금자리론 금리 동결…연 4.05~4.35%",
+   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4waDNuekZ5OXlCVDZGRVZTOGkxek4wbHVPZFVsVi1ab1VlYnQ3dV91RmFkcUxDNkU3S1Q3ZG9oSDhSUEg0YV9sRUxidHdHcW9TWDN0bEE0UHRVZmh4eW84UnpocWpwSDM2eEEwOQ?oc=5",
+   "src": "나눔경제뉴스",
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-29",
+   "firstSeen": "2026-12-30",
+   "isNew": true
+  },
+  {
+   "kind": "loan",
+   "date": "2026-12-29",
+   "title": "[아유경제_부동산] 2027년 1월 보금자리론 금리 동결… 연 5~5.3%",
+   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1xLV9QaG5lN0RlbHdUNmVHZHVja0pSX2xGbU5pbU91M0dRUHo5VktKaVoxT1hVQ3p4V0tKSlRjR1hudU5SNlFPVXVaZnloUlN0UWQtRFI0U0VlR2pUVEZMbktfRGRKenlVSlNF?oc=5",
+   "src": "아유경제",
+   "official": false,
+   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
+   "firstSeen": "2026-12-30",
    "isNew": true
   },
   {
@@ -23,54 +34,6 @@
    "official": false,
    "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
    "firstSeen": "2026-12-29",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-28",
-   "title": "주택금융공사, 2027년 1월 보금자리론 금리 동결",
-   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1rOGhySmZ4elFmYTlGeWFRV0trVWVVOXRVM0ZQdml5M1ktTGNUSTd0Ym9zdFZaVGxYbUJ3bXYxZnh0aDIxRms4cUw0MEpOODBILW4wNVBrcExTOXpXdWNBWHpJMHYxWGN6dF93cEdR?oc=5",
-   "src": "영남신문",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-29",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
-   "date": "2026-12-28",
-   "title": "주택금융공사, 2027년 1월 보금자리론 금리 동결…최저 연 4.00%",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9TcnF0SjYyREZHTnhSd0RHZUZfbnZ5Q1VlaTlPNjhZdlJWRkFRQURXRzBiOFZQQ05iUHZkQ3lFaTZuSmNibEh5OXFWZHVlN19vQ191NlhOQXE2aHdGWG81N3M2ZTBkNlh2?oc=5",
-   "src": "공감신문",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-29",
-   "isNew": true
-  },
-  {
-   "kind": "transit",
-   "line": "신분당선 용산~신사",
-   "what": "착공 소식",
-   "date": "2026-12-26",
-   "title": "군포시민이 꼽은 올해 10대 뉴스… GTX-C 착공·신분당선 연장 1·2위",
-   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1vMU1QN2FoNXBmZE9iREw2Y21fMm5taURqWUdLYkdiVDVaQlo1bnVtYkRXY2JIUDhTOWZJd0xSMGtUaWgteTNnT1J4bDhXVTM5TGd6R0dCRG1DS3VROXo3RkxJMFc1Y0syeGc?oc=5",
-   "src": "천지일보",
-   "official": false,
-   "todo": "data/manual/transit.json 에서 '신분당선 용산~신사' 의 status·open·note 를 확인해 주세요",
-   "firstSeen": "2026-12-27",
-   "isNew": false
-  },
-  {
-   "kind": "transit",
-   "line": "신분당선 용산~신사",
-   "what": "착공 소식",
-   "date": "2026-12-24",
-   "title": "군포시민이 뽑은 올해 최고의 뉴스 ‘GTX-C 착공’…신분당선 연장 2위",
-   "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0tQ3JHTjJ0NFlzdi02dXhOcnZkVlV3dHd5NFlablczMXlvOFNrVkphSjk5SmxLV0RPMGEtVDFxTWZMTEdWc09BZ0VUeFBmWm00all6SDJYV29jUQ?oc=5",
-   "src": "데일리엔뉴스",
-   "official": false,
-   "todo": "data/manual/transit.json 에서 '신분당선 용산~신사' 의 status·open·note 를 확인해 주세요",
-   "firstSeen": "2026-12-25",
    "isNew": false
   }
  ]

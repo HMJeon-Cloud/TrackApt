@@ -1,40 +1,29 @@
 {
  "v": 1,
- "builtAt": "2026-12-29T22:32:44.855Z",
- "asOf": 20261230,
+ "builtAt": "2026-12-30T22:33:04.898Z",
+ "asOf": 20261231,
  "items": [
   {
-   "kind": "loan",
-   "date": "2026-12-29",
-   "title": "주택금융공사, 2027년 1월 보금자리론 금리 동결…연 4.05~4.35%",
-   "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4waDNuekZ5OXlCVDZGRVZTOGkxek4wbHVPZFVsVi1ab1VlYnQ3dV91RmFkcUxDNkU3S1Q3ZG9oSDhSUEg0YV9sRUxidHdHcW9TWDN0bEE0UHRVZmh4eW84UnpocWpwSDM2eEEwOQ?oc=5",
-   "src": "나눔경제뉴스",
+   "kind": "policy",
+   "date": "2026-12-30",
+   "title": "정부, 세종 이전 종합대책 확정···주택 6만2천가구 공급",
+   "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBUZjdKem5mUnQ1RXRHYThwVFhSeWRaS2FBem5XYVlDd3lWWmlKZ1ZCRkxINTJOb01HYlEtV2xjUUNmVGFsR3ppdWV3czdvRnVLN1BnemtfVE81cDhHUkE4cEwyWnM1djc5RVE?oc=5",
+   "src": "서울파이낸스",
    "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-30",
+   "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
+   "firstSeen": "2026-12-31",
    "isNew": true
   },
   {
-   "kind": "loan",
-   "date": "2026-12-29",
-   "title": "[아유경제_부동산] 2027년 1월 보금자리론 금리 동결… 연 5~5.3%",
-   "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1xLV9QaG5lN0RlbHdUNmVHZHVja0pSX2xGbU5pbU91M0dRUHo5VktKaVoxT1hVQ3p4V0tKSlRjR1hudU5SNlFPVXVaZnloUlN0UWQtRFI0U0VlR2pUVEZMbktfRGRKenlVSlNF?oc=5",
-   "src": "아유경제",
-   "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-30",
-   "isNew": true
-  },
-  {
-   "kind": "loan",
+   "kind": "policy",
    "date": "2026-12-28",
-   "title": "주금공, 1월 보금자리론 금리 동결…우대 적용 시 최저 연 4.0%",
-   "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9YR2lYUk9YSXlOTDlHSXN1NG5tRzR3bGRRdU9oRkxTUjJkTTFRWDB5TENPYXY0a0NsNm9RMS1qOUZrYjBUdXVkd3pTR1NSRHJSaVlYM0Q0N0NCNjhYQ3R0eW02VG1SaDN40gFsQVVfeXFMTW1lU3JjWlFpUkU5QTVMcEU0WDVkMGFMQnZyang4d2haem5ja2tYWUFWSXZOZGtEandzR3JZclJKVU1xdm9JcmZsWUpQZmk4R0lVUkZUcy1tWEVLMHcxVzNCc0NRN1NXQW92Ul9L?oc=5",
-   "src": "AP신문",
+   "title": "LH, 부동산 대책 핵심 '직접 시행' 134% 초과 달성",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBLaFBEU0ZsYXNRWGI3SWljWXh0cVR0NUpPQlZybl9vRWJqR3lvbjhHNG5LUEJuUHJCUFdZbUg0MWx6YUZIVUtzNVBKTHpjZU1lX0ppYXZWeDZMZkxCdTdkd09lNlMtdUpPT1VFeTAxWUhBVU3SAXdBVV95cUxQNGQ5QXduZ0lfQ0RXSkZDU0xvdkxQcl9CNk1yT3V1VWRvd1RIN0xLbXhPR2tkYlNFaXdINVhnYkowVXNoLV9Od0MxT1gzdVkzcktxTC1sNzFKN2xNSndKTWJqMVBvaUtoRUp3NTN3aXlQWlRibllwbw?oc=5",
+   "src": "스트레이트뉴스",
    "official": false,
-   "todo": "data/manual/loans.json 의 조건(소득·집값·한도·금리)을 확인해 주세요",
-   "firstSeen": "2026-12-29",
-   "isNew": false
+   "todo": "data/manual/policy.json 맨 위에 발표일·시행일·요점 2~4줄을 적어 주세요",
+   "firstSeen": "2026-12-31",
+   "isNew": true
   }
  ]
 }
